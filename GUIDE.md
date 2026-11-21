@@ -14,6 +14,7 @@ devices connect directly to each other. No account needed.
 [iPhone and iPad](#iphone-and-ipad) ·
 [Remote microphone](#remote-microphone) ·
 [Shortcuts](#keyboard-shortcuts) ·
+[Data usage](#data-usage) ·
 [Can't connect?](#cant-connect) ·
 [Updates](#updates) ·
 [Uninstall](#uninstall)
@@ -203,6 +204,32 @@ computer you control:
 
 Tap **Shift** twice (on, then off) with no key in between to switch the
 computer's input method between Chinese and English (if it switches on Shift).
+
+## Data usage
+
+The table shows the highest video bitrate with **Auto** bandwidth, and the data one hour at that bitrate would use. Only constant full-screen motion (games, full-screen video) reaches it. Browsing and typing usually use a small part of it, and a still picture sends almost nothing. On a weaker network, Auto bandwidth goes lower still.
+
+| Resolution | Refresh rate | HEVC or AV1 | Per hour, at most | H.264 | Per hour, at most |
+|---|---|---|---|---|---|
+| 1080p | 60 Hz | 15 Mbps | 6.8 GB | 22 Mbps | 9.9 GB |
+| 1080p | 120 Hz | 28 Mbps | 12.6 GB | 41 Mbps | 18.4 GB |
+| 1080p | 144 Hz | 33 Mbps | 14.8 GB | 48 Mbps | 21.6 GB |
+| 1080p | 165 Hz | 37 Mbps | 16.7 GB | 55 Mbps | 24.8 GB |
+| 1080p | 240 Hz | 52 Mbps | 23.4 GB | 77 Mbps | 34.6 GB |
+| 2K | 60 Hz | 24 Mbps | 10.8 GB | 35 Mbps | 15.8 GB |
+| 2K | 120 Hz | 44 Mbps | 19.8 GB | 65 Mbps | 29.3 GB |
+| 2K | 144 Hz | 52 Mbps | 23.4 GB | 77 Mbps | 34.6 GB |
+| 2K | 165 Hz | 59 Mbps | 26.6 GB | 87 Mbps | 39.1 GB |
+| 2K | 240 Hz | 83 Mbps | 37.4 GB | 121 Mbps | 54.5 GB |
+| 4K | 60 Hz | 45 Mbps | 20.3 GB | 67 Mbps | 30.2 GB |
+| 4K | 120 Hz | 85 Mbps | 38.3 GB | 124 Mbps | 55.8 GB |
+| 4K | 144 Hz | 100 Mbps | 45.0 GB | 147 Mbps | 66.2 GB |
+| 4K | 165 Hz | 113 Mbps | 50.9 GB | 166 Mbps | 74.7 GB |
+| 4K | 240 Hz | 158 Mbps | 71.1 GB | 232 Mbps | 104.4 GB |
+
+- 2K means 2560×1440, 4K means 3840×2160.
+- For the same picture quality, H.264 needs about half again the bitrate of HEVC and AV1.
+- To use less data, pick a smaller value under **Bandwidth** in the session menu (**Bandwidth limit** on phones), for example 10 Mbps. A value you choose stays. A lower resolution or refresh rate also helps.
 
 ## Can't connect?
 
