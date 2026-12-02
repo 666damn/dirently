@@ -1,6 +1,6 @@
 # Dirently Privacy Policy
 
-Effective date: 13 November 2026
+Effective date: 2 December 2026
 
 This policy explains what information the developer of Dirently, based in Western Australia, Australia ("we", "us"), handles when you use the Dirently apps, the Dirently coordination service and dirently.com.
 
@@ -18,12 +18,12 @@ The coordination service helps your devices find each other and set up a connect
 |---|---|---|
 | Device identity: a randomly generated device ID and public key, device name, platform, app version | Identify the device and show it to your group | In memory while the device is online |
 | Network addresses: source IP, public port, local IPv4 addresses | Set up a direct connection between two devices | In memory while online or in a session; shared only with the device you connect to |
-| Status: displays, stream settings, frame rate, bitrate, latency | Pick suitable settings and show them to both sides of a session | In memory while online |
+| Status: displays, stream settings, frame rate, bitrate, latency; on computers also whether a VPN or proxy is on (only yes or no) | Pick suitable settings and show them to both sides of a session; when a device can't connect to this computer, tell that device a VPN or proxy may be in the way | In memory while online |
 | Group data: group name, members' device IDs and names, roles, online/offline times, wrong-password counts, bans | Groups, permissions and protection against password guessing | Stored on our servers in Australia and Hong Kong. A group is deleted after all its members have been offline for 3 days; a member's details are removed when they leave |
 | Device tag: a code the app calculates on your device for each group; it is different in every group | Enforce group bans | Stored only on our server in Australia while you are in the group, while your application to join it waits for approval and while a ban from it lasts, and for at most 7 days after a failed attempt to join it. Deleted when none of these applies any more or the group is deleted; backup copies are overwritten over time |
 | Group password | Check group joins | Stored only on our server in Australia, as a one-way hash plus an encrypted copy. The group admin and we can view the current password, so don't reuse a password from elsewhere |
 | Security and activity logs: time, event, source IP, a pseudonymous device reference | Investigate abuse and faults | Kept by each of our servers for 30 days, then deleted automatically (checked every hour) |
-| Connection results: whether each connection succeeded or failed, the category of any failure (for example a timeout, or the other device not sharing), the kind of path used (local network, direct, hole punching, UPnP, IPv6, ZeroTier), a time bracket for how long it took, and both devices' platforms | Find out which networks and device combinations fail to connect, so we can improve direct connections | Kept only as hourly totals, with no IP address, device ID or device name, and deleted after 30 days. The record used to check a report is held in memory only, for at most 30 minutes |
+| Connection results: whether each connection succeeded or failed, the category of any failure (for example a timeout, or the other device not sharing), when a direct connection could not be made the category of the likely cause (for example a VPN or proxy, a network that blocks UDP, or symmetric NAT on both sides) and whether IPv6 was tried or which side lacked it, the kind of path used (local network, direct, hole punching, UPnP, IPv6, ZeroTier), a time bracket for how long it took, and both devices' platforms | Find out which networks and device combinations fail to connect, so we can improve direct connections | Kept only as hourly totals, with no IP address, device ID or device name, and deleted after 30 days. The record used to check a report is held in memory only, for at most 30 minutes |
 
 **Device names:** on computers, the device name defaults to your computer's name. If it contains your real name, your group and we will see it. You can change it in Settings.
 
@@ -50,7 +50,7 @@ To make direct connections easier, the app may ask your router, via UPnP, NAT-PM
 - **Update checks**: the app contacts download.dirently.com to check for updates.
 - **What an update check sends**: the app checks shortly after it starts, about every 6 hours while it runs, and when you choose **Check for updates**. The request contains no device ID, device name, group or account. As with any download, Cloudflare processes your IP address.
 - **Downloading updates**: the Windows and Android apps download a new version only from download.dirently.com, and only when you choose **Update now** or have chosen **Automatic**. Windows has one more case: if the version you run has a security problem that must be fixed, the app downloads the update and installs it by itself once nobody is connected and the computer is idle, whichever update setting you chose. The app checks the file before installing it. The Mac app gets in-app updates in a later update. The iPhone and iPad app never downloads updates itself: they come from Apple through the App Store or TestFlight.
-- **Service settings**: the app also fetches the coordination service's current connection settings from dirently.com or download.dirently.com. This request contains no device ID, device name, group or account either.
+- **Service settings**: the app also fetches the coordination service's current connection settings from dirently.com or download.dirently.com. If it does not have the list of our servers, it can also ask the coordination service itself for that list. These requests contain no device ID, device name, group or account either.
 - **Our community** is on Discord, whose privacy policy applies there.
 - **Email** to support [at] dirently.com is forwarded through Cloudflare to our mailbox.
 - **Feedback** you send us is used only to improve Dirently and to reply to you.

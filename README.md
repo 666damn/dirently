@@ -24,14 +24,14 @@ Pick your device below, or see all versions on **[Releases](../../releases/lates
 
 | Platform | Download | Notes |
 |---|---|---|
-| Windows 10 / 11 (x64) | [Dirently-Setup-0.2.64.exe](../../releases/download/v0.2.64/Dirently-Setup-0.2.64.exe) · [mirror](https://download.dirently.com/v0.2.64/Dirently-Setup-0.2.64.exe) | Can share this PC and control other devices. |
+| Windows 10 / 11 (x64) | [Dirently-Setup-0.2.65.exe](../../releases/download/v0.2.65/Dirently-Setup-0.2.65.exe) · [mirror](https://download.dirently.com/v0.2.65/Dirently-Setup-0.2.65.exe) | Can share this PC and control other devices. |
 | macOS 13 or later (Apple Silicon) | [Dirently-0.2.63-arm64.pkg](../../releases/download/v0.2.63/Dirently-0.2.63-arm64.pkg) · [mirror](https://download.dirently.com/v0.2.63/Dirently-0.2.63-arm64.pkg) | Can share this Mac and control other devices. Signed with our Developer ID and notarized by Apple. |
-| Android 12 or later | [Dirently-0.2.64.apk](../../releases/download/v0.2.64/Dirently-0.2.64.apk) · [mirror](https://download.dirently.com/v0.2.64/Dirently-0.2.64.apk) | Controls your computers; it does not share the phone. |
+| Android 12 or later | [Dirently-0.2.65.apk](../../releases/download/v0.2.65/Dirently-0.2.65.apk) · [mirror](https://download.dirently.com/v0.2.65/Dirently-0.2.65.apk) | Controls your computers; it does not share the phone. |
 | iPhone / iPad (iOS / iPadOS 17 or later) | [App Store](https://apps.apple.com/app/id6817623617) · mainland China: [public beta on TestFlight](https://testflight.apple.com/join/cQFb6pPh) (install Apple's TestFlight app first; the App Store version is not yet available in mainland China) | Controls your computers; it does not share the iPhone or iPad. One app for both. |
 
-The Mac and iPhone/iPad apps stay on 0.2.63 for now and keep working with 0.2.64 devices; their update follows later.
+The Mac and iPhone/iPad apps stay on 0.2.63 for now; their update follows later.
 
-Each release includes a [`SHA256SUMS`](../../releases/download/v0.2.64/SHA256SUMS) file ([mirror](https://download.dirently.com/v0.2.64/SHA256SUMS)). The Mac package is still 0.2.63: check it against the [0.2.63 `SHA256SUMS`](../../releases/download/v0.2.63/SHA256SUMS) ([mirror](https://download.dirently.com/v0.2.63/SHA256SUMS)). To check a download:
+Each release includes a [`SHA256SUMS`](../../releases/download/v0.2.65/SHA256SUMS) file ([mirror](https://download.dirently.com/v0.2.65/SHA256SUMS)). The Mac package is still 0.2.63: check it against the [0.2.63 `SHA256SUMS`](../../releases/download/v0.2.63/SHA256SUMS) ([mirror](https://download.dirently.com/v0.2.63/SHA256SUMS)). To check a download:
 
 - **Windows (PowerShell):** `Get-FileHash .\Dirently-Setup-<version>.exe`
 - **macOS:** `shasum -a 256 Dirently-<version>-arm64.pkg`
@@ -70,6 +70,7 @@ The **[user guide](GUIDE.md)** covers installing on each platform (including iPh
 - **Controllers:** Windows, Mac, Android, iPhone and iPad (iPhone and iPad from the App Store; in mainland China, through the TestFlight public beta).
 - **Remote microphone:** the controlled computer needs the free VB-CABLE virtual audio driver installed.
 - **Gamepads:** Windows hosts only.
+- **VPN or proxy in global mode:** if the Windows computer you connect to sends all its traffic through a VPN, proxy or accelerator in global mode, devices outside its own network (for example a phone on mobile data) may still fail to connect. Set Dirently to direct in that app, or turn global mode off.
 - **Very high latency:** over long-distance links (for example across continents), the picture can still freeze for a moment. We are working on it.
 - **Beta software:** expect bugs and frequent updates.
 

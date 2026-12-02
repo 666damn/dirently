@@ -24,14 +24,14 @@
 
 | 平台 | 下载 | 说明 |
 |---|---|---|
-| Windows 10 / 11（x64） | [Dirently-Setup-0.2.64.exe](../../releases/download/v0.2.64/Dirently-Setup-0.2.64.exe) · [国内下载](https://download.dirently.com/v0.2.64/Dirently-Setup-0.2.64.exe) | 可以共享这台电脑，也可以控制其他设备。 |
+| Windows 10 / 11（x64） | [Dirently-Setup-0.2.65.exe](../../releases/download/v0.2.65/Dirently-Setup-0.2.65.exe) · [国内下载](https://download.dirently.com/v0.2.65/Dirently-Setup-0.2.65.exe) | 可以共享这台电脑，也可以控制其他设备。 |
 | macOS 13 及以上（Apple 芯片） | [Dirently-0.2.63-arm64.pkg](../../releases/download/v0.2.63/Dirently-0.2.63-arm64.pkg) · [国内下载](https://download.dirently.com/v0.2.63/Dirently-0.2.63-arm64.pkg) | 可以共享这台 Mac，也可以控制其他设备。已用我们的 Developer ID 签名，并经过 Apple 公证。 |
-| Android 12 及以上 | [Dirently-0.2.64.apk](../../releases/download/v0.2.64/Dirently-0.2.64.apk) · [国内下载](https://download.dirently.com/v0.2.64/Dirently-0.2.64.apk) | 用来控制电脑，不能共享手机。 |
+| Android 12 及以上 | [Dirently-0.2.65.apk](../../releases/download/v0.2.65/Dirently-0.2.65.apk) · [国内下载](https://download.dirently.com/v0.2.65/Dirently-0.2.65.apk) | 用来控制电脑，不能共享手机。 |
 | iPhone / iPad（iOS / iPadOS 17 及以上） | [App Store](https://apps.apple.com/app/id6817623617) · 中国大陆：[TestFlight 公测](https://testflight.apple.com/join/cQFb6pPh)（先装苹果的 TestFlight App；中国大陆 App Store 暂未上架） | 用来控制电脑，不能共享 iPhone 或 iPad。iPhone 和 iPad 用同一个应用。 |
 
-Mac 版和 iPhone / iPad 版暂时仍是 0.2.63，可以照常和 0.2.64 的设备互连，它们的更新稍后发布。
+Mac 版和 iPhone / iPad 版暂时仍是 0.2.63，它们的更新稍后发布。
 
-每个版本都附有 [`SHA256SUMS`](../../releases/download/v0.2.64/SHA256SUMS)（[国内下载](https://download.dirently.com/v0.2.64/SHA256SUMS)），可以用来核对下载的文件。Mac 安装包仍是 0.2.63，请对照 [0.2.63 的 `SHA256SUMS`](../../releases/download/v0.2.63/SHA256SUMS)（[国内下载](https://download.dirently.com/v0.2.63/SHA256SUMS)）：
+每个版本都附有 [`SHA256SUMS`](../../releases/download/v0.2.65/SHA256SUMS)（[国内下载](https://download.dirently.com/v0.2.65/SHA256SUMS)），可以用来核对下载的文件。Mac 安装包仍是 0.2.63，请对照 [0.2.63 的 `SHA256SUMS`](../../releases/download/v0.2.63/SHA256SUMS)（[国内下载](https://download.dirently.com/v0.2.63/SHA256SUMS)）：
 
 - **Windows（PowerShell）：**`Get-FileHash .\Dirently-Setup-<版本>.exe`
 - **macOS：**`shasum -a 256 Dirently-<版本>-arm64.pkg`
@@ -70,6 +70,7 @@ Mac 版和 iPhone / iPad 版暂时仍是 0.2.63，可以照常和 0.2.64 的设�
 - **控制端：**Windows、Mac、Android、iPhone 和 iPad（iPhone 和 iPad 版在 App Store 下载；在中国大陆通过 TestFlight 公测安装）。
 - **远程麦克风：**被控的电脑需要另外安装免费的 VB-CABLE 虚拟声卡。
 - **手柄：**只有 Windows 被控端支持。
+- **全局模式的 VPN 或代理：**被连的 Windows 电脑把全部流量都交给 VPN、代理或加速器（全局模式）时，不在它所在网络里的设备（例如用手机流量的手机）仍可能连不上。请在那台电脑的该软件里把 Dirently 设为直连，或关掉全局模式。
 - **延迟很高的线路：**跨洲这类长距离连接下，画面仍可能偶尔短暂卡住，我们正在改进。
 - **测试版：**难免有 bug，更新也会比较频繁。
 
