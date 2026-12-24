@@ -24,14 +24,14 @@
 
 | 平台 | 下载 | 说明 |
 |---|---|---|
-| Windows 10 / 11（x64） | [Dirently-Setup-0.2.65.exe](../../releases/download/v0.2.65/Dirently-Setup-0.2.65.exe) · [国内下载](https://download.dirently.com/v0.2.65/Dirently-Setup-0.2.65.exe) | 可以共享这台电脑，也可以控制其他设备。 |
+| Windows 10 / 11（x64） | [Dirently-Setup-0.2.66.exe](../../releases/download/v0.2.66/Dirently-Setup-0.2.66.exe) · [国内下载](https://download.dirently.com/v0.2.66/Dirently-Setup-0.2.66.exe) | 可以共享这台电脑，也可以控制其他设备。 |
 | macOS 13 及以上（Apple 芯片） | [Dirently-0.2.63-arm64.pkg](../../releases/download/v0.2.63/Dirently-0.2.63-arm64.pkg) · [国内下载](https://download.dirently.com/v0.2.63/Dirently-0.2.63-arm64.pkg) | 可以共享这台 Mac，也可以控制其他设备。已用我们的 Developer ID 签名，并经过 Apple 公证。 |
-| Android 12 及以上 | [Dirently-0.2.65.apk](../../releases/download/v0.2.65/Dirently-0.2.65.apk) · [国内下载](https://download.dirently.com/v0.2.65/Dirently-0.2.65.apk) | 用来控制电脑，不能共享手机。 |
+| Android 12 及以上 | [Dirently-0.2.66.apk](../../releases/download/v0.2.66/Dirently-0.2.66.apk) · [国内下载](https://download.dirently.com/v0.2.66/Dirently-0.2.66.apk) | 用来控制电脑，不能共享手机。 |
 | iPhone / iPad（iOS / iPadOS 17 及以上） | [App Store](https://apps.apple.com/app/id6817623617) · 中国大陆：[TestFlight 公测](https://testflight.apple.com/join/cQFb6pPh)（先装苹果的 TestFlight App；中国大陆 App Store 暂未上架） | 用来控制电脑，不能共享 iPhone 或 iPad。iPhone 和 iPad 用同一个应用。 |
 
 Mac 版和 iPhone / iPad 版暂时仍是 0.2.63，它们的更新稍后发布。
 
-每个版本都附有 [`SHA256SUMS`](../../releases/download/v0.2.65/SHA256SUMS)（[国内下载](https://download.dirently.com/v0.2.65/SHA256SUMS)），可以用来核对下载的文件。Mac 安装包仍是 0.2.63，请对照 [0.2.63 的 `SHA256SUMS`](../../releases/download/v0.2.63/SHA256SUMS)（[国内下载](https://download.dirently.com/v0.2.63/SHA256SUMS)）：
+每个版本都附有 [`SHA256SUMS`](../../releases/download/v0.2.66/SHA256SUMS)（[国内下载](https://download.dirently.com/v0.2.66/SHA256SUMS)），可以用来核对下载的文件。Mac 安装包仍是 0.2.63，请对照 [0.2.63 的 `SHA256SUMS`](../../releases/download/v0.2.63/SHA256SUMS)（[国内下载](https://download.dirently.com/v0.2.63/SHA256SUMS)）：
 
 - **Windows（PowerShell）：**`Get-FileHash .\Dirently-Setup-<版本>.exe`
 - **macOS：**`shasum -a 256 Dirently-<版本>-arm64.pkg`
@@ -51,9 +51,11 @@ Mac 版和 iPhone / iPad 版暂时仍是 0.2.63，它们的更新稍后发布。
 
 电脑默认就开启了共享，装好就能被连接（可以在这台电脑自己的卡片上关闭共享）。同一个小组的人都能看到组里的设备，所以密码只给信得过的人。
 
-**更新：**从 0.2.64 起，Windows 和 Android 版 Dirently 可以在应用里更新。在 **设置 → 更新**（Windows 在 **设置 → 常规**）里：**只提醒**（默认）在有新版本时显示提示条，**自动更新**在没人连接时自动安装（Android 会请你确认），**永不提醒**不显示新版本提示（安全更新除外）。**检查更新**和**立即更新**一直都在。Windows 上，如果你正在用的版本有必须修复的安全问题，无论选的是哪一种，Dirently 都会在没人连接、电脑空闲时自动安装更新。Mac 版和 iPhone / iPad 版之后的更新里也会有自己的更新设置。旧版本仍然可以连接，方便的时候再更新就行。
+**更新：**从 0.2.64 起，Windows 和 Android 版 Dirently 可以在应用里更新。在 **设置 → 更新**（Windows 在 **设置 → 常规**）里：**只提醒**（默认）在有新版本时显示提示条，**自动更新**在没人连接时自动安装（Android 会请你确认），**永不提醒**不显示新版本提示（安全更新除外）。**检查更新**和**立即更新**一直都在。Windows 上，如果你正在用的版本有必须修复的安全问题，无论选的是哪一种，Dirently 都会在没人连接、电脑空闲时自动安装更新。Mac 版和 iPhone / iPad 版之后的更新里也会有自己的更新设置。旧版本仍然可以连接，方便的时候再更新就行。每个版本更新了什么，见[更新日志](https://dirently.com/changelog.zh-CN.html)。
 
-**[使用指南](GUIDE.zh-CN.md)** 里有各平台（包括 iPhone 和 iPad）的安装方法、Mac 权限、会话菜单、手机快捷键栏、连不上时怎么办和卸载方法。
+**AI 工具：**在 Windows 上，支持 MCP 的 AI 工具可以通过 Dirently 查看并操作小组里的另一台 Windows 电脑。被控电脑默认允许，更新后也是；不需要的话，在它的 **设置 → 本机共享** 里关掉 **允许 AI 控制**。两台电脑都需要 0.2.66 或更高版本。那台电脑的画面和窗口里的文字会直接交给你选的 AI 工具。设置方法见[使用指南](GUIDE.zh-CN.md#ai-工具)。
+
+**[使用指南](GUIDE.zh-CN.md)** 里有各平台（包括 iPhone 和 iPad）的安装方法、Mac 权限、会话菜单、手机快捷键栏、AI 工具的设置、连不上时怎么办和卸载方法。
 
 ## 连接方式
 
@@ -70,6 +72,7 @@ Mac 版和 iPhone / iPad 版暂时仍是 0.2.63，它们的更新稍后发布。
 - **控制端：**Windows、Mac、Android、iPhone 和 iPad（iPhone 和 iPad 版在 App Store 下载；在中国大陆通过 TestFlight 公测安装）。
 - **远程麦克风：**被控的电脑需要另外安装免费的 VB-CABLE 虚拟声卡。
 - **手柄：**只有 Windows 被控端支持。
+- **AI 工具：**两边都要是 Windows 电脑。网络断开几秒后，AI 工具的连接会结束，要由它重新连接。
 - **全局模式的 VPN 或代理：**被连的 Windows 电脑把全部流量都交给 VPN、代理或加速器（全局模式）时，不在它所在网络里的设备（例如用手机流量的手机）仍可能连不上。请在那台电脑的该软件里把 Dirently 设为直连，或关掉全局模式。
 - **延迟很高的线路：**跨洲这类长距离连接下，画面仍可能偶尔短暂卡住，我们正在改进。
 - **测试版：**难免有 bug，更新也会比较频繁。

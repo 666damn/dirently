@@ -24,14 +24,14 @@ Pick your device below, or see all versions on **[Releases](../../releases/lates
 
 | Platform | Download | Notes |
 |---|---|---|
-| Windows 10 / 11 (x64) | [Dirently-Setup-0.2.65.exe](../../releases/download/v0.2.65/Dirently-Setup-0.2.65.exe) · [mirror](https://download.dirently.com/v0.2.65/Dirently-Setup-0.2.65.exe) | Can share this PC and control other devices. |
+| Windows 10 / 11 (x64) | [Dirently-Setup-0.2.66.exe](../../releases/download/v0.2.66/Dirently-Setup-0.2.66.exe) · [mirror](https://download.dirently.com/v0.2.66/Dirently-Setup-0.2.66.exe) | Can share this PC and control other devices. |
 | macOS 13 or later (Apple Silicon) | [Dirently-0.2.63-arm64.pkg](../../releases/download/v0.2.63/Dirently-0.2.63-arm64.pkg) · [mirror](https://download.dirently.com/v0.2.63/Dirently-0.2.63-arm64.pkg) | Can share this Mac and control other devices. Signed with our Developer ID and notarized by Apple. |
-| Android 12 or later | [Dirently-0.2.65.apk](../../releases/download/v0.2.65/Dirently-0.2.65.apk) · [mirror](https://download.dirently.com/v0.2.65/Dirently-0.2.65.apk) | Controls your computers; it does not share the phone. |
+| Android 12 or later | [Dirently-0.2.66.apk](../../releases/download/v0.2.66/Dirently-0.2.66.apk) · [mirror](https://download.dirently.com/v0.2.66/Dirently-0.2.66.apk) | Controls your computers; it does not share the phone. |
 | iPhone / iPad (iOS / iPadOS 17 or later) | [App Store](https://apps.apple.com/app/id6817623617) · mainland China: [public beta on TestFlight](https://testflight.apple.com/join/cQFb6pPh) (install Apple's TestFlight app first; the App Store version is not yet available in mainland China) | Controls your computers; it does not share the iPhone or iPad. One app for both. |
 
 The Mac and iPhone/iPad apps stay on 0.2.63 for now; their update follows later.
 
-Each release includes a [`SHA256SUMS`](../../releases/download/v0.2.65/SHA256SUMS) file ([mirror](https://download.dirently.com/v0.2.65/SHA256SUMS)). The Mac package is still 0.2.63: check it against the [0.2.63 `SHA256SUMS`](../../releases/download/v0.2.63/SHA256SUMS) ([mirror](https://download.dirently.com/v0.2.63/SHA256SUMS)). To check a download:
+Each release includes a [`SHA256SUMS`](../../releases/download/v0.2.66/SHA256SUMS) file ([mirror](https://download.dirently.com/v0.2.66/SHA256SUMS)). The Mac package is still 0.2.63: check it against the [0.2.63 `SHA256SUMS`](../../releases/download/v0.2.63/SHA256SUMS) ([mirror](https://download.dirently.com/v0.2.63/SHA256SUMS)). To check a download:
 
 - **Windows (PowerShell):** `Get-FileHash .\Dirently-Setup-<version>.exe`
 - **macOS:** `shasum -a 256 Dirently-<version>-arm64.pkg`
@@ -51,9 +51,11 @@ Compare the result with the matching line in `SHA256SUMS`.
 
 Computers share themselves by default, so you can connect to them right away (you can turn this off on the computer's own card). Everyone in a group can see its devices, so only give the password to people you trust.
 
-**Updates:** from 0.2.64 on, Dirently for Windows and Android can update itself. In **Settings → Updates** (Windows: **Settings → General**): **Notify only** (the default) shows a banner when a new version is out, **Automatic** installs it when nobody is connected (Android asks you to confirm), and **Never notify** shows no new-version notices except for security updates. **Check for updates** and **Update now** are always there. On Windows, if the version you run has a security problem that must be fixed, the update installs by itself when nobody is connected and the computer is idle, whichever you chose. The Mac and iPhone/iPad apps get their own update settings in a later update. Older versions keep connecting, so you can update when it suits you.
+**Updates:** from 0.2.64 on, Dirently for Windows and Android can update itself. In **Settings → Updates** (Windows: **Settings → General**): **Notify only** (the default) shows a banner when a new version is out, **Automatic** installs it when nobody is connected (Android asks you to confirm), and **Never notify** shows no new-version notices except for security updates. **Check for updates** and **Update now** are always there. On Windows, if the version you run has a security problem that must be fixed, the update installs by itself when nobody is connected and the computer is idle, whichever you chose. The Mac and iPhone/iPad apps get their own update settings in a later update. Older versions keep connecting, so you can update when it suits you. The [changelog](https://dirently.com/changelog.html) lists what changed in every version.
 
-The **[user guide](GUIDE.md)** covers installing on each platform (including iPhone and iPad), Mac permissions, the in-session menu, the phone shortcut bar, connection problems and uninstalling.
+**AI tools:** on Windows, an AI tool that supports MCP can see and control another Windows computer in your group through Dirently. It is on by default, also after an update; to turn it off, switch off **Allow AI control** in **Settings → Sharing** on the computer to be controlled. Both computers need 0.2.66 or later. That computer's screen and the text in its windows go directly to the AI tool you chose. The [user guide](GUIDE.md#ai-tools) shows how to set it up.
+
+The **[user guide](GUIDE.md)** covers installing on each platform (including iPhone and iPad), Mac permissions, the in-session menu, the phone shortcut bar, setting up AI tools, connection problems and uninstalling.
 
 ## How it connects
 
@@ -70,6 +72,7 @@ The **[user guide](GUIDE.md)** covers installing on each platform (including iPh
 - **Controllers:** Windows, Mac, Android, iPhone and iPad (iPhone and iPad from the App Store; in mainland China, through the TestFlight public beta).
 - **Remote microphone:** the controlled computer needs the free VB-CABLE virtual audio driver installed.
 - **Gamepads:** Windows hosts only.
+- **AI tools:** both sides must be Windows computers. When the network is gone for a few seconds, the AI tool's connection ends and the tool has to connect again.
 - **VPN or proxy in global mode:** if the Windows computer you connect to sends all its traffic through a VPN, proxy or accelerator in global mode, devices outside its own network (for example a phone on mobile data) may still fail to connect. Set Dirently to direct in that app, or turn global mode off.
 - **Very high latency:** over long-distance links (for example across continents), the picture can still freeze for a moment. We are working on it.
 - **Beta software:** expect bugs and frequent updates.

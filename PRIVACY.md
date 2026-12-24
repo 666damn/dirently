@@ -1,6 +1,6 @@
 # Dirently Privacy Policy
 
-Effective date: 2 December 2026
+Effective date: 25 December 2026
 
 This policy explains what information the developer of Dirently, based in Western Australia, Australia ("we", "us"), handles when you use the Dirently apps, the Dirently coordination service and dirently.com.
 
@@ -39,6 +39,10 @@ The coordination service helps your devices find each other and set up a connect
 Your device keys, settings, trusted coordination-service certificates and diagnostic logs stay on your device; we never receive them. We receive only the connection results described in section 2, never the logs themselves. On computers the app also keeps a hash derived from the hardware ID, used only to detect a device identity copied to another machine. The device tag in section 2 is calculated on your device; what it is calculated from never leaves your device.
 
 The Android app's "Export diagnostics" bundles your phone model, network type, settings and logs. We only receive it if you send it to us yourself. The export does not include the device tag or what it is calculated from.
+
+When another computer in your group connects to your Windows computer with an AI tool, your computer's screen, the titles and program names of its open windows, the text in those windows (also where another window covers it or the program runs with administrator rights) and, when the AI tool reads it, the text on its clipboard go directly to the AI tool used on that other computer, not through our servers. The AI tool also gets the names of the devices in the group. How that tool handles all this is covered by its own privacy policy. The content of boxes that a program marks as password boxes is not read, and text you copy is not sent to the AI tool on its own.
+
+"Allow AI control" is on by default on Windows computers, also after the update to 0.2.66: devices in your group that may connect to the computer can let an AI tool see and control it. You can turn it off at any time in **Settings → Sharing**; a running AI connection ends at once.
 
 ## 5. Router port mapping
 

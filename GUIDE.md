@@ -13,6 +13,7 @@ devices connect directly to each other. No account needed.
 [Android](#android) ·
 [iPhone and iPad](#iphone-and-ipad) ·
 [Remote microphone](#remote-microphone) ·
+[AI tools](#ai-tools) ·
 [Shortcuts](#keyboard-shortcuts) ·
 [Data usage](#data-usage) ·
 [Can't connect?](#cant-connect) ·
@@ -31,7 +32,9 @@ devices connect directly to each other. No account needed.
    10 characters and not a common one; **Generate strong password** makes one), keep
    **Private group**, and click **Create and join**.
 3. **Join the group** on the other device: click **Find group**, search for the
-   name, click **Join**, type the password and click **Join group**. With a
+   name, click **Join**, type the password and click **Join group**. If the
+   search does not find it, type the full group name: some groups are hidden
+   from the lobby. With a
    one-time invitation from the group's administrator, click **Use an
    invitation** in **Find group** instead and paste the code or link.
 4. **Check that the computer is shared.** Sharing is on by default: the
@@ -41,8 +44,18 @@ devices connect directly to each other. No account needed.
 
 Good to know:
 
-- Anyone can find a group by name with **Find group**. Use a strong password
-  and share it only with people you trust.
+- A new group is shown in the lobby: anyone who opens **Find group** sees its
+  name. Use a strong password and share it only with people you trust.
+- To keep a group out of the lobby, an administrator opens **Manage group** →
+  **Settings and permissions** → **Lobby visibility** on Windows or Android
+  (0.2.66 or later), picks one of these and clicks **Save lobby visibility**.
+  Whichever you pick, joining from the lobby needs the group password.
+
+  | Choice | Who can find it |
+  |---|---|
+  | **Show in the lobby** (default) | Anyone who opens **Find group** sees it. |
+  | **Hide from the lobby, allow search** | Not in the list, but any part of its name or ID finds it. |
+  | **Hide from the lobby, full name only** | Only the full group name or the full ID finds it. |
 - To add a device without giving out the password, open **Manage group** →
   **Invitations and protection** → **Invite a new device**. Each invitation
   (code, link or QR code) admits one device once. There you can also turn on
@@ -110,8 +123,28 @@ You need Android 12 or later.
 2. Create or join a group as in [Getting started](#getting-started). Computers
    that are online and shared appear in the list. Tap **Connect**.
 3. In a session, tap the small tab at the top for the session menu:
-   **Keyboard**, **Input** (touch, trackpad or virtual mouse),
+   **Keyboard**, **Input** (touch, trackpad or virtual mouse), **Screen
+   orientation**, **Gamepad** (on-screen, Windows computers only),
    **Microphone passthrough**, **Files** and **Disconnect**.
+
+Good to know:
+
+- **Zoom:** spread two fingers to enlarge the picture, up to 4 times; pinch to
+  make it smaller. While it is enlarged, move your finger or the pointer to
+  the edge of the screen to move the picture. **Reset zoom** in the session
+  menu brings back the normal size; it appears only while the picture is
+  enlarged. Turning the phone resets it too. Dragging with two fingers still
+  scrolls.
+- **Screen orientation:** choose **Auto landscape**, **Portrait** or **Follow
+  system** in the session menu, or in **Settings** → **General** → **Session
+  screen orientation**; it is the same setting. In portrait the picture fits
+  the width of the screen and keeps its landscape shape.
+- The on-screen **Gamepad** is shown only in landscape. In portrait the button
+  is greyed out and says **Available in landscape.** A connected gamepad works
+  in both.
+- The network latency shown in a session is the full round trip. 0.2.65 and
+  earlier showed half of it, so after the update the number is about twice as
+  high. Nothing got slower.
 
 ## iPhone and iPad
 
@@ -166,6 +199,148 @@ microphone for the session. **Remote virtual microphone missing** means
 VB-CABLE is not installed there: use **Get VB-CABLE**, then
 **Retry detection**. If an app still can't hear you, pick the VB-CABLE
 microphone in that app (on Windows: **CABLE Output**).
+
+## AI tools
+
+An AI tool that supports MCP can see and control another Windows computer in
+your group through Dirently, for example to change settings there, sort files
+or check how far a program has got. The computer to be controlled allows this by
+default, with nothing to set up there; you can turn it off on that computer.
+
+What you need:
+
+- Two Windows computers with 0.2.66 or later, in the same group. Macs, phones
+  and tablets can't be used for this yet.
+- Dirently running on both. The computer you control from must be signed in to
+  Windows; the one to be controlled may be locked, or have nobody signed in.
+- The AI tool runs on the computer you control from and can start a local MCP
+  server (stdio). AI tools that only accept a web address don't work.
+
+**The controlled computer: allowed by default, and how to turn it off**
+
+**Allow AI control** is on by default, also after the update to 0.2.66. Every
+device in your group that may connect to this computer can let an AI tool see
+its screen, read window titles and interface text, use its mouse and keyboard,
+and read and write its text clipboard, also in windows with administrator
+rights, on Windows' permission prompts and in Dirently's settings.
+
+- **To keep AI tools out:** open **Settings → Sharing** on this computer and
+  turn off **Allow AI control**. A running AI connection ends at once and no new
+  one can start. Turn it off if there is anyone in the group you don't trust.
+- **To decide each time:** turn on **Ask on every AI connection**. Whenever an
+  AI tool wants to connect, this computer then shows **Approve AI connection**
+  with the device it comes from and the permissions. It connects only if someone
+  clicks **Approve** within 15 seconds, so not while nobody is at the computer.
+
+**Add Dirently to your AI tool**
+
+Do this on the computer you control from, once for each AI tool.
+
+1. In the AI tool, find the place where MCP servers are added. It is usually in
+   its settings, or a configuration file.
+2. Add a local (stdio) server with these values:
+
+   | Field | Value |
+   |---|---|
+   | Name | `dirently` |
+   | Command | `C:\Program Files\Dirently\dirently-mcp.exe` |
+   | Arguments | leave empty |
+   | Environment variables, password, token | none needed |
+
+   Tools with a JSON configuration file usually take it like this; write each
+   backslash in the path twice:
+
+   ```json
+   {
+     "mcpServers": {
+       "dirently": {
+         "command": "C:\\Program Files\\Dirently\\dirently-mcp.exe"
+       }
+     }
+   }
+   ```
+
+   If the file already has `mcpServers`, add only the `dirently` part to it.
+3. Restart the AI tool. Its list of tools then has some whose names start with
+   `dirently_`.
+4. Try it, for example: "Use Dirently to list my devices, connect to 'Study PC'
+   and show me a screenshot."
+
+From then on, Dirently does not ask on this computer whether the AI tool may
+use it. To stop that, remove the server from the AI tool.
+
+**What it can and can't do**
+
+- It can list the devices in your group, connect to a computer in the
+  background (no session window opens), take screenshots, move and click the
+  mouse, scroll, drag, type, press key combinations, and read and write the text
+  on that computer's clipboard.
+- It can list the windows that are open on that computer, read the buttons,
+  boxes and text in them, also where another window covers them or the program
+  runs with administrator rights, and bring a window to the front, even a
+  minimized one.
+- It can also press buttons, tick boxes, choose list rows, open menus and fill
+  in text fields in these windows directly. The pointer stays where it is,
+  though a few classic menus and lists get one short click.
+- On the lock screen, the sign-in screen and Windows' permission prompts it only
+  has the screenshot, the mouse and the keyboard.
+- Sometimes it can't read everything: games and a few programs don't offer this
+  text, and in a very long list that has been scrolled the rows may be missing;
+  the AI tool then only has the screenshot and the mouse. Windows often doesn't let it bring a window that isn't minimized straight to the
+  front; the AI tool then has to click it with the mouse.
+- It can't read what is in password boxes or in windows that can't be captured
+  in a screenshot, and it never fills in a password box directly. A few programs
+  don't mark their password boxes as such, and the text in those may be read.
+  When a password is needed, enter it yourself.
+- It can't transfer files with Dirently, hear sound, switch to another display,
+  press F11, F12 or the shortcuts you set in Dirently, or type into Dirently's
+  own password boxes.
+- It uses the whole desktop, like a person sitting there, and can open the
+  programs and files on that computer. Use only AI tools you trust, and watch
+  the important steps yourself.
+- One AI tool at a time can use Dirently on a computer, and a computer accepts
+  one AI connection at a time.
+
+**Who gets the picture and the text.** The controlled computer's screen, the
+titles and program names of its open windows, the text in those windows and,
+when the AI tool reads it, the text on its clipboard go directly to the AI tool
+you chose, not through our servers. The tool also gets the names of the devices
+in your group. How it handles all this is covered by its own privacy policy.
+Before it starts work, close the windows you don't want to give it; covering or
+minimizing them is not enough.
+
+**See it and end it**
+
+- **On the controlled computer:** the screen shows **AI is controlling · From**
+  and the device name. Press **F12** on that computer's own keyboard, or click
+  **Disconnect** on the notice, to end this connection at once. To keep AI tools
+  out from then on, turn off **Allow AI control**.
+- **On the computer you control from:** while an AI tool uses Dirently,
+  **Settings → General** has a section **AI tool use** with the program's name.
+  Click **End current AI use** to end it. Connecting to another device yourself
+  from this computer also ends the AI tool's connection.
+- After 5 minutes without an action the connection ends by itself. The AI tool
+  connects again when it needs to.
+
+**If it does not connect**
+
+The error the AI tool gets gives the reason in English and Chinese. If the tool
+only says that it failed, ask it to show you the error text.
+
+| What you see | What to do |
+|---|---|
+| No tools that start with `dirently_`, or the MCP server does not start | Check that the command is the path above and the arguments are empty, then restart the AI tool. |
+| Dirently on this computer did not respond | Open Dirently on this computer, wait until it has connected to the service and try again. |
+| It stopped working after Dirently was updated or restarted | Restart this MCP server in the AI tool, or restart the AI tool. |
+| AI control is off on the other computer | It was turned off there. To use it, turn **Allow AI control** back on in **Settings → Sharing** on that computer. |
+| The other computer's version is too old or does not offer AI control | Update that computer to 0.2.66 or later. |
+| The device is unavailable | Check that the computer is online and that in its **Settings → Sharing**, **Allow connections to this device** is on and **Block all remote control** is off. |
+| Declined, or not approved in time | **Ask on every AI connection** is on there: have someone click **Approve**, or turn it off. |
+| Nobody can answer at the Windows sign-in screen | **Ask on every AI connection** is on there and nobody is signed in. Sign in on that computer, then connect again. If you signed in through Dirently, end that session and wait a minute first. |
+| Another AI tool is using Dirently on this computer | Wait for it to finish, or click **End current AI use** in **Settings → General**. |
+| This computer already has an outgoing session | Disconnect the session you started from this computer. |
+| No complete picture arrived | Check that the other computer is unlocked and has a working display, then try again. |
+| No direct connection | See [Can't connect?](#cant-connect) |
 
 ## Keyboard shortcuts
 
@@ -301,6 +476,11 @@ In every mode, **Check for updates** looks for a new version right away, and
   first, because the update ends the session. Dirently is back a few minutes
   later.
 - **Android:** confirm the install when Android asks.
+
+From 0.2.66 on, Dirently shows what changed the first time you open it after an
+update; click **Got it** to close it. To read it again, open **Settings**, find
+**Updates** and click **What's new**. The notes for every version are in the
+[changelog on dirently.com](https://dirently.com/changelog.html).
 
 The Mac and iPhone/iPad apps get their own update settings in a later
 update. Until then, download the Mac version from [dirently.com](https://dirently.com/#download),
