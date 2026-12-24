@@ -25,7 +25,7 @@ devices connect directly to each other. No account needed.
 1. **Install Dirently** on the computer you want to control and on the device
    you connect from. Download the Windows, Mac and Android versions from
    [dirently.com](https://dirently.com/#download) (they are also on
-   [Releases](../../releases/latest)). For iPhone and iPad, see
+   [Releases](../../releases)). For iPhone and iPad, see
    [iPhone and iPad](#iphone-and-ipad).
 2. **Create a group** on one of them: on the **Devices** page, click
    **Create group**. Enter a **Group name** and a **Group password** (at least
@@ -106,7 +106,7 @@ You need Windows 10 or 11, 64-bit.
 3. Click **Yes** to allow changes. Setup adds a background service, firewall
    rules, a virtual display driver (so a PC without a monitor can be shared)
    and, if missing, the ViGEmBus driver for remote gamepads.
-4. Dirently opens and from now on starts with Windows (**Settings → Sharing →
+4. Dirently opens and from now on starts with Windows (**Settings → General →
    Start Dirently with Windows**). Closing the window keeps it running in the
    notification area.
 
@@ -355,7 +355,7 @@ In the session window:
 - To change these shortcuts or the emergency-disconnect key below, open
   **Settings → Shortcuts**.
 - The session menu is the movable Dirently icon in the session window.
-- Release is for when **Immersive mode** (Settings → Remote picture) or a game
+- Release is for when **Immersive mode** (Settings → Shortcuts) or a game
   holds the mouse and keyboard. Click in the window to capture them again.
 - On a Mac, F11 and F12 go to the remote computer like other keys.
 
@@ -419,10 +419,10 @@ Most home networks can. When they can't, Dirently explains why, starting with
    (Settings → Sharing).
 2. **Automatic port mapping.** In Dirently, keep **Enable UPnP automatic port
    mapping** on (Settings → Network, on by default). Dirently then asks the
-   router for its own port mapping. The **NAT** box there shows the result,
+   router for its own port mapping. The same page shows the result,
    for example **Port mapping: UDP …**.
-3. **Mapping table full.** If you see **Port mapping: the router refused; its
-   mapping table may be full. Review mappings you no longer need.**, click
+3. **Mapping table full.** If Dirently says that the router's mapping table is
+   full, or may be full, click
    **Review router mappings** (Settings → Network) and delete the mappings you
    no longer need. If the message comes back, use ZeroTier (next step).
 4. **Use ZeroTier (easiest).** Install the free [ZeroTier](https://www.zerotier.com/)
@@ -456,8 +456,8 @@ passwords, keys, IDs and IP addresses).
 ## Updates
 
 From 0.2.64 on, Dirently for Windows and Android tells you about new
-versions and can install them. In **Settings**, find **Updates** (on Windows
-it is under **General**) and pick one:
+versions and can install them. In **Settings → General**, find **Updates** and
+pick one:
 
 | Choice | What happens |
 |---|---|
@@ -478,8 +478,9 @@ In every mode, **Check for updates** looks for a new version right away, and
 - **Android:** confirm the install when Android asks.
 
 From 0.2.66 on, Dirently shows what changed the first time you open it after an
-update; click **Got it** to close it. To read it again, open **Settings**, find
-**Updates** and click **What's new**. The notes for every version are in the
+update; click **Got it** to close it. To read it again, open **Settings → General**
+and click **What's new** (under **Updates** on Windows, under **About** on
+Android). The notes for every version are in the
 [changelog on dirently.com](https://dirently.com/changelog.html).
 
 The Mac and iPhone/iPad apps get their own update settings in a later

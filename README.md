@@ -20,7 +20,7 @@
 
 ## Download
 
-Pick your device below, or see all versions on **[Releases](../../releases/latest)**. Where GitHub is slow or blocked (for example in mainland China), use the **mirror** link: it is the same file.
+Pick your device below, or see all versions on **[Releases](../../releases)**. Where GitHub is slow or blocked (for example in mainland China), use the **mirror** link: it is the same file.
 
 | Platform | Download | Notes |
 |---|---|---|
@@ -51,7 +51,7 @@ Compare the result with the matching line in `SHA256SUMS`.
 
 Computers share themselves by default, so you can connect to them right away (you can turn this off on the computer's own card). Everyone in a group can see its devices, so only give the password to people you trust.
 
-**Updates:** from 0.2.64 on, Dirently for Windows and Android can update itself. In **Settings → Updates** (Windows: **Settings → General**): **Notify only** (the default) shows a banner when a new version is out, **Automatic** installs it when nobody is connected (Android asks you to confirm), and **Never notify** shows no new-version notices except for security updates. **Check for updates** and **Update now** are always there. On Windows, if the version you run has a security problem that must be fixed, the update installs by itself when nobody is connected and the computer is idle, whichever you chose. The Mac and iPhone/iPad apps get their own update settings in a later update. Older versions keep connecting, so you can update when it suits you. The [changelog](https://dirently.com/changelog.html) lists what changed in every version.
+**Updates:** from 0.2.64 on, Dirently for Windows and Android can update itself. In **Settings → General**, under **Updates**: **Notify only** (the default) shows a banner when a new version is out, **Automatic** installs it when nobody is connected (Android asks you to confirm), and **Never notify** shows no new-version notices except for security updates. **Check for updates** and **Update now** are always there. On Windows, if the version you run has a security problem that must be fixed, the update installs by itself when nobody is connected and the computer is idle, whichever you chose. The Mac and iPhone/iPad apps get their own update settings in a later update. Older versions keep connecting, so you can update when it suits you. The [changelog](https://dirently.com/changelog.html) lists what changed in every version.
 
 **AI tools:** on Windows, an AI tool that supports MCP can see and control another Windows computer in your group through Dirently. It is on by default, also after an update; to turn it off, switch off **Allow AI control** in **Settings → Sharing** on the computer to be controlled. Both computers need 0.2.66 or later. That computer's screen and the text in its windows go directly to the AI tool you chose. The [user guide](GUIDE.md#ai-tools) shows how to set it up.
 
