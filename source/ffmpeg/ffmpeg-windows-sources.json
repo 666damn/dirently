@@ -1,0 +1,113 @@
+{
+  "sources": [
+    {
+      "name": "FFmpeg",
+      "version": "8.1.3",
+      "url": "https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz",
+      "archive": "ffmpeg-8.1.3.tar.xz",
+      "sha256": "7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3",
+      "root": "ffmpeg-8.1.3",
+      "license": "LGPL-2.1-or-later",
+      "role": "libavcodec, libavutil, libswresample and libswscale (the shipped DLLs)"
+    },
+    {
+      "name": "Opus",
+      "version": "1.6.1",
+      "url": "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz",
+      "archive": "opus-1.6.1.tar.gz",
+      "sha256": "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1",
+      "root": "opus-1.6.1",
+      "license": "BSD-3-Clause",
+      "role": "static library inside avcodec-62.dll (the libopus encoder)"
+    },
+    {
+      "name": "libvpl",
+      "version": "2.17.0",
+      "url": "https://github.com/intel/libvpl/archive/refs/tags/v2.17.0.tar.gz",
+      "archive": "libvpl-2.17.0.tar.gz",
+      "sha256": "4de3e2faf1e8307fb282e4a43f443191810f6a6b0a484fffa7995ba1c814c6ec",
+      "root": "libvpl-2.17.0",
+      "license": "MIT",
+      "role": "Intel VPL dispatcher, static library inside avcodec-62.dll and avutil-60.dll (QSV)"
+    },
+    {
+      "name": "AMF headers",
+      "version": "1.5.2",
+      "url": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF/releases/download/v1.5.2/AMF-headers-v1.5.2.tar.gz",
+      "archive": "AMF-headers-v1.5.2.tar.gz",
+      "sha256": "d3c12eb324edf05e214608b6a395a51dd95770ed9d45520185d6c3a206811c99",
+      "root": "amf-headers-v1.5.2",
+      "license": "MIT",
+      "role": "headers only (the AMF encoders); the AMF runtime comes with the AMD driver"
+    },
+    {
+      "name": "nv-codec-headers",
+      "version": "13.0.19.1",
+      "url": "https://github.com/FFmpeg/nv-codec-headers/releases/download/n13.0.19.1/nv-codec-headers-13.0.19.1.tar.gz",
+      "archive": "nv-codec-headers-13.0.19.1.tar.gz",
+      "sha256": "eab9d02d461035a4baded23d4f2e2834e5b17934820b79cea45baaf0c85383eb",
+      "root": "nv-codec-headers-13.0.19.1",
+      "license": "MIT",
+      "role": "headers only (the NVENC encoders); NVENC comes with the NVIDIA driver"
+    },
+    {
+      "name": "NASM",
+      "version": "2.16.03",
+      "url": "https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/win64/nasm-2.16.03-win64.zip",
+      "archive": "nasm-2.16.03-win64.zip",
+      "sha256": "3ee4782247bcb874378d02f7eab4e294a84d3d15f3f6ee2de2f47a46aa7226e6",
+      "root": "nasm-2.16.03",
+      "license": "BSD-2-Clause",
+      "role": "build tool (FFmpeg's x86 assembly); not shipped"
+    }
+  ],
+  "toolchain": {
+    "name": "w64devkit",
+    "version": "2.9.1",
+    "url": "https://github.com/skeeto/w64devkit/releases/download/v2.9.1/w64devkit-x64-2.9.1.7z.exe",
+    "archive": "w64devkit-x64-2.9.1.7z.exe",
+    "sha256": "9208c19755cd4964b7915b9afcf02c66d493a4c870c4b3e83f6c538d9c1237a5",
+    "root": "w64devkit",
+    "role": "compiler (GCC 16.2.0), MinGW-w64, make, CMake, Ninja and the shell; not shipped"
+  },
+  "sourceDateEpoch": 1789951930,
+  "patches": [
+    {
+      "file": "0001-mfenc-AVLowLatencyMode-VT_BOOL.patch",
+      "sha256": "99139548adbb024c7d5e2de100c041a725671c771c53fa2990ff535afb2f4c06"
+    },
+    {
+      "file": "0002-hevc444-d3d11-ayuv.patch",
+      "sha256": "e3a5be8a66b3ce8f4f4fab0bef995c43425cf93011c69a9bafa755078214fafe"
+    },
+    {
+      "file": "0005-hevc-rext-picture-parameters.patch",
+      "sha256": "61ae10afd8f1bfd6c85e687cdd2b690e6370762636f00b6cf6bb4cc392a9d684"
+    }
+  ],
+  "shipped": {
+    "version": "0.2.66",
+    "files": [
+      {
+        "file": "avcodec-62.dll",
+        "bytes": 6491136,
+        "sha256": "cb7fccf30b0149d523421646df471a3eec32b8a3853f42176993be8404b544bc"
+      },
+      {
+        "file": "avutil-60.dll",
+        "bytes": 2485760,
+        "sha256": "1ac7a857abcd5e38800c8779ec138a63f94644401b381c32f62590322544b6f9"
+      },
+      {
+        "file": "swresample-6.dll",
+        "bytes": 180224,
+        "sha256": "49693b86152563dac4244a00ca47381789f93497542d74c29ef793b5aaa7a6f2"
+      },
+      {
+        "file": "swscale-9.dll",
+        "bytes": 2024448,
+        "sha256": "7081e39785b3fa8891e0c2a6281a9705e729783787ff0260d4e37f045ac78710"
+      }
+    ]
+  }
+}

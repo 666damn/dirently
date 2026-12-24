@@ -1,9 +1,8 @@
-Dirently Windows FFmpeg: minimal LGPL build
+FFmpeg in Dirently 0.2.66 for Windows: how the DLLs were built
 
-Built by scripts/build-ffmpeg-windows.ps1 (scripts/build-ffmpeg-windows.sh) from the pinned
-sources in scripts/ffmpeg-windows-sources.json. License of the DLLs: GNU LGPL 2.1 or later
-(no --enable-gpl, --enable-nonfree or --enable-version3). Source offer and URLs:
-third_party/SOURCE-MANIFEST.md.
+License of the DLLs: GNU LGPL 2.1 or later (no --enable-gpl, --enable-nonfree or
+--enable-version3). README.md in this folder says how to build them again. For
+the DLLs in older versions of Dirently see the end of README.md.
 
 Sources (SHA-256 of the downloaded archive):
   FFmpeg 8.1.3 [LGPL-2.1-or-later] - libavcodec, libavutil, libswresample and libswscale (the shipped DLLs)
@@ -15,10 +14,10 @@ Sources (SHA-256 of the downloaded archive):
   libvpl 2.17.0 [MIT] - Intel VPL dispatcher, static library inside avcodec-62.dll and avutil-60.dll (QSV)
     https://github.com/intel/libvpl/archive/refs/tags/v2.17.0.tar.gz
     sha256 4de3e2faf1e8307fb282e4a43f443191810f6a6b0a484fffa7995ba1c814c6ec
-  AMF headers 1.5.2 [MIT] - headers only (h264_amf, hevc_amf); the AMF runtime comes with the AMD driver
+  AMF headers 1.5.2 [MIT] - headers only (the AMF encoders); the AMF runtime comes with the AMD driver
     https://github.com/GPUOpen-LibrariesAndSDKs/AMF/releases/download/v1.5.2/AMF-headers-v1.5.2.tar.gz
     sha256 d3c12eb324edf05e214608b6a395a51dd95770ed9d45520185d6c3a206811c99
-  nv-codec-headers 13.0.19.1 [MIT] - headers only (h264_nvenc, hevc_nvenc); NVENC comes with the NVIDIA driver
+  nv-codec-headers 13.0.19.1 [MIT] - headers only (the NVENC encoders); NVENC comes with the NVIDIA driver
     https://github.com/FFmpeg/nv-codec-headers/releases/download/n13.0.19.1/nv-codec-headers-13.0.19.1.tar.gz
     sha256 eab9d02d461035a4baded23d4f2e2834e5b17934820b79cea45baaf0c85383eb
   NASM 2.16.03 [BSD-2-Clause] - build tool (FFmpeg's x86 assembly); not shipped
@@ -26,7 +25,9 @@ Sources (SHA-256 of the downloaded archive):
     sha256 3ee4782247bcb874378d02f7eab4e294a84d3d15f3f6ee2de2f47a46aa7226e6
 
 Changes to the FFmpeg release (applied with patch -p1, in this order; each file says what and why):
-  scripts/ffmpeg-patches/0001-mfenc-AVLowLatencyMode-VT_BOOL.patch  sha256 99139548adbb024c7d5e2de100c041a725671c771c53fa2990ff535afb2f4c06
+  0001-mfenc-AVLowLatencyMode-VT_BOOL.patch  sha256 99139548adbb024c7d5e2de100c041a725671c771c53fa2990ff535afb2f4c06
+  0002-hevc444-d3d11-ayuv.patch  sha256 e3a5be8a66b3ce8f4f4fab0bef995c43425cf93011c69a9bafa755078214fafe
+  0005-hevc-rext-picture-parameters.patch  sha256 61ae10afd8f1bfd6c85e687cdd2b690e6370762636f00b6cf6bb4cc392a9d684
 
 Toolchain: w64devkit 2.9.1 (gcc.exe (GCC) 16.2.0), msvcrt, NASM 2.16.03, CMake and Ninja from w64devkit
 Environment for configure (kept out of the configure line, which is compiled into avutil):
@@ -38,21 +39,21 @@ SOURCE_DATE_EPOCH=1789951930 for the build and the strip (FFmpeg 8.1.3's release
 After install: strip --strip-all on each DLL
 
 configure line:
-  ./configure --prefix=/ffmpeg --target-os=mingw32 --arch=x86_64 --enable-shared --disable-static --disable-programs --disable-doc --disable-debug --disable-network --disable-avdevice --disable-avformat --disable-avfilter --disable-everything --disable-autodetect --enable-w32threads --enable-d3d11va --enable-dxva2 --enable-amf --enable-ffnvcodec --enable-nvenc --enable-libvpl --enable-mediafoundation --enable-libopus --enable-encoder=h264_amf,hevc_amf,h264_nvenc,hevc_nvenc,h264_qsv,hevc_qsv,h264_mf,hevc_mf,libopus --enable-decoder=h264,hevc,opus --enable-hwaccel=h264_d3d11va,h264_d3d11va2,hevc_d3d11va,hevc_d3d11va2 --pkg-config=pkg-config --ln_s='cp -f' --pkg-config-flags=--static
+  ./configure --prefix=/ffmpeg --target-os=mingw32 --arch=x86_64 --enable-shared --disable-static --disable-programs --disable-doc --disable-debug --disable-network --disable-avdevice --disable-avformat --disable-avfilter --disable-everything --disable-autodetect --enable-w32threads --enable-d3d11va --enable-dxva2 --enable-amf --enable-ffnvcodec --enable-nvenc --enable-libvpl --enable-mediafoundation --enable-libopus --enable-bsf=h264_metadata --enable-encoder=h264_amf,hevc_amf,h264_nvenc,hevc_nvenc,h264_qsv,hevc_qsv,h264_mf,hevc_mf,libopus,av1_amf,av1_nvenc,av1_qsv --enable-decoder=h264,hevc,opus,av1 --enable-hwaccel=h264_d3d11va,h264_d3d11va2,hevc_d3d11va,hevc_d3d11va2,av1_d3d11va,av1_d3d11va2 --pkg-config=pkg-config --ln_s='cp -f' --pkg-config-flags=--static
 
-Enabled encoders: h264_amf, h264_mf, h264_nvenc, h264_qsv, hevc_amf, hevc_mf, hevc_nvenc, hevc_qsv, libopus
-Enabled decoders: h264, hevc, opus
-Enabled hwaccels: h264_d3d11va, h264_d3d11va2, hevc_d3d11va, hevc_d3d11va2
+Enabled encoders: av1_amf, av1_nvenc, av1_qsv, h264_amf, h264_mf, h264_nvenc, h264_qsv, hevc_amf, hevc_mf, hevc_nvenc, hevc_qsv, libopus
+Enabled decoders: av1, h264, hevc, opus
+Enabled hwaccels: av1_d3d11va, av1_d3d11va2, h264_d3d11va, h264_d3d11va2, hevc_d3d11va, hevc_d3d11va2
 Enabled parsers: none
-Enabled bsfs: none
+Enabled bsfs: h264_metadata
 Libraries and hardware paths: amf=1, cuda=1, d3d11va=1, dxva2=1, ffnvcodec=1, libopus=1, libvpl=1, mediafoundation=1, nvenc=1, qsv=1, w32threads=1, gpl=0, nonfree=0, version3=0
 
 Files (size, SHA-256, imports):
-  bin/avcodec-62.dll  6224384 bytes  5b232bd5337475b502606cd414b887e42493c2a6b8781ba3be100fc74c97d22e
+  bin/avcodec-62.dll  6491136 bytes  cb7fccf30b0149d523421646df471a3eec32b8a3853f42176993be8404b544bc
     imports: ADVAPI32.dll, KERNEL32.dll, msvcrt.dll, ole32.dll, avutil-60.dll, swresample-6.dll
-  bin/avutil-60.dll  2485760 bytes  d24373dd9f3ddde8f86291376ebd4942b22efc8b06710041cd9eb6fe24ffad6c
+  bin/avutil-60.dll  2485760 bytes  1ac7a857abcd5e38800c8779ec138a63f94644401b381c32f62590322544b6f9
     imports: ADVAPI32.dll, bcrypt.dll, KERNEL32.dll, msvcrt.dll, ole32.dll, USER32.dll
-  bin/swresample-6.dll  180224 bytes  11c139add188045e19c2ae2baef395079f5006e1fb1f2566d3dd888cfa16be0a
+  bin/swresample-6.dll  180224 bytes  49693b86152563dac4244a00ca47381789f93497542d74c29ef793b5aaa7a6f2
     imports: KERNEL32.dll, msvcrt.dll, avutil-60.dll
-  bin/swscale-9.dll  2024448 bytes  c3c976c4260bb7ac186b00597b406f25da3c106dd65cd1119e10fba9ec631bb0
+  bin/swscale-9.dll  2024448 bytes  7081e39785b3fa8891e0c2a6281a9705e729783787ff0260d4e37f045ac78710
     imports: KERNEL32.dll, msvcrt.dll, avutil-60.dll

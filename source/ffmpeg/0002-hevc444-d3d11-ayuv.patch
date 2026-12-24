@@ -1,0 +1,115 @@
+From: Dirently
+Date: 2026-10-25
+Subject: avcodec/d3d11va: strict HEVC RExt 8-bit 4:4:4 route to AYUV
+
+FFmpeg 8.1.3 advertises no D3D11 pixel format for YUV444P, offers only HEVC
+Main/Main10 DXVA modes, and prepares NV12/P010 pools. Add the exact modern
+D3D11 RExt8/YUV444P route (the Main444 decoder GUID) and a VUYX/AYUV pool,
+with no CPU fallback, DXVA2, 10/12-bit or additional codec components. The
+source front end rejects separate colour planes, and no 4:2:0 or RExt stream
+can be routed through Main444 or the other way round.
+
+dxva2_hevc.c still submits the base DXVA_PicParams_HEVC without the RangeExt
+fields. NVENC's 4:4:4 output enables none of the RExt coding tools (no SPS or
+PPS range extension), and Dirently's decoder refuses any stream that does
+(shared/media/hevc4448-evidence.h), so those fields are never needed.
+
+Release archive SHA256:
+  7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3
+Exact unmodified libavcodec/hevc/hevcdec.c SHA256:
+  8b34c828d834ac6ae530f223488894fb074a4cfaa5ca87c7d1d8212b55612992
+Exact unmodified libavcodec/dxva2.c SHA256:
+  165041f8f1924db7efca18b106f9eaf6f2f3d1d849212eb351a5da60b946e476
+
+---
+--- a/libavcodec/hevc/hevcdec.c
++++ b/libavcodec/hevc/hevcdec.c
+@@ -648,6 +648,12 @@
+ #endif
+         break;
+     case AV_PIX_FMT_YUV444P:
++#if CONFIG_HEVC_D3D11VA_HWACCEL
++        if (sps->ptl.general_ptl.profile_idc == AV_PROFILE_HEVC_REXT &&
++            sps->chroma_format_idc == 3 && sps->bit_depth == 8 &&
++            sps->bit_depth_chroma == 8 && !sps->separate_colour_plane)
++            *fmt++ = AV_PIX_FMT_D3D11;
++#endif
+ #if CONFIG_HEVC_VAAPI_HWACCEL
+         *fmt++ = AV_PIX_FMT_VAAPI;
+ #endif
+--- a/libavcodec/dxva2.c
++++ b/libavcodec/dxva2.c
+@@ -44,6 +44,7 @@
+ DEFINE_GUID(ff_DXVA2_ModeVC1_D2010,      0x1b81beA4, 0xa0c7,0x11d3,0xb9,0x84,0x00,0xc0,0x4f,0x2e,0x73,0xc5);
+ DEFINE_GUID(ff_DXVA2_ModeHEVC_VLD_Main,  0x5b11d51b, 0x2f4c,0x4452,0xbc,0xc3,0x09,0xf2,0xa1,0x16,0x0c,0xc0);
+ DEFINE_GUID(ff_DXVA2_ModeHEVC_VLD_Main10,0x107af0e0, 0xef1a,0x4d19,0xab,0xa8,0x67,0xa1,0x63,0x07,0x3d,0x13);
++DEFINE_GUID(ff_DXVA2_ModeHEVC_VLD_Main444,0x4008018f,0xf537,0x4b36,0x98,0xcf,0x61,0xaf,0x8a,0x2c,0x1a,0x33);
+ DEFINE_GUID(ff_DXVA2_ModeVP9_VLD_Profile0,0x463707f8,0xa1d0,0x4585,0x87,0x6d,0x83,0xaa,0x6d,0x60,0xb8,0x9e);
+ DEFINE_GUID(ff_DXVA2_ModeVP9_VLD_10bit_Profile2,0xa4c749ef,0x6ecf,0x48aa,0x84,0x48,0x50,0xa7,0xa1,0x16,0x5f,0xf7);
+ DEFINE_GUID(ff_DXVA2_ModeAV1_VLD_Profile0,0xb8be4ccb,0xcf53,0x46ba,0x8d,0x59,0xd6,0xb8,0xa6,0xda,0x5d,0x2a);
+@@ -70,6 +71,8 @@
+                                         AV_PROFILE_UNKNOWN};
+ static const int prof_hevc_main10[]  = {AV_PROFILE_HEVC_MAIN_10,
+                                         AV_PROFILE_UNKNOWN};
++static const int prof_hevc_rext[]    = {AV_PROFILE_HEVC_REXT,
++                                        AV_PROFILE_UNKNOWN};
+ static const int prof_vp9_profile0[] = {AV_PROFILE_VP9_0,
+                                         AV_PROFILE_UNKNOWN};
+ static const int prof_vp9_profile2[] = {AV_PROFILE_VP9_2,
+@@ -95,6 +98,7 @@
+     { &ff_DXVA2_ModeVC1_D,           AV_CODEC_ID_WMV3 },
+ 
+     /* HEVC/H.265 */
++    { &ff_DXVA2_ModeHEVC_VLD_Main444,AV_CODEC_ID_HEVC, prof_hevc_rext },
+     { &ff_DXVA2_ModeHEVC_VLD_Main10, AV_CODEC_ID_HEVC, prof_hevc_main10 },
+     { &ff_DXVA2_ModeHEVC_VLD_Main,   AV_CODEC_ID_HEVC, prof_hevc_main },
+ 
+@@ -198,6 +202,21 @@
+     if (mode->codec != avctx->codec_id)
+             return 0;
+ 
++    /* Main444 is exact RExt8/YUV444P on the modern D3D11 path.
++     * Profile-mismatch permission must never choose a 420 mode for RExt. */
++    if (avctx->codec_id == AV_CODEC_ID_HEVC) {
++        const int main444 = IsEqualGUID(mode->guid, &ff_DXVA2_ModeHEVC_VLD_Main444);
++        const int rext = avctx->profile == AV_PROFILE_HEVC_REXT;
++        const int yuv444 = avctx->sw_pix_fmt == AV_PIX_FMT_YUV444P;
++        if (main444) {
++            const FFDXVASharedContext *sctx = DXVA_SHARED_CONTEXT(avctx);
++            if (sctx->pix_fmt != AV_PIX_FMT_D3D11 || !rext || !yuv444)
++                return 0;
++        } else if (rext || yuv444) {
++            return 0;
++        }
++    }
++
+     if (mode->profiles && !(avctx->hwaccel_flags & AV_HWACCEL_FLAG_ALLOW_PROFILE_MISMATCH)) {
+         int i, found = 0;
+         for (i = 0; mode->profiles[i] != AV_PROFILE_UNKNOWN; i++) {
+@@ -458,6 +477,7 @@
+     switch (pix_fmt) {
+     case AV_PIX_FMT_NV12:       return DXGI_FORMAT_NV12;
+     case AV_PIX_FMT_P010:       return DXGI_FORMAT_P010;
++    case AV_PIX_FMT_VUYX:       return DXGI_FORMAT_AYUV;
+     case AV_PIX_FMT_YUV420P:    return DXGI_FORMAT_420_OPAQUE;
+     default:                    return DXGI_FORMAT_UNKNOWN;
+     }
+@@ -627,8 +647,16 @@
+     else
+         num_surfaces += 2;
+ 
+-    frames_ctx->sw_format = avctx->sw_pix_fmt == AV_PIX_FMT_YUV420P10 ?
+-                            AV_PIX_FMT_P010 : AV_PIX_FMT_NV12;
++    if (avctx->codec_id == AV_CODEC_ID_HEVC &&
++        avctx->sw_pix_fmt == AV_PIX_FMT_YUV444P) {
++        if (device_ctx->type != AV_HWDEVICE_TYPE_D3D11VA ||
++            avctx->profile != AV_PROFILE_HEVC_REXT)
++            return AVERROR(EINVAL);
++        frames_ctx->sw_format = AV_PIX_FMT_VUYX;
++    } else {
++        frames_ctx->sw_format = avctx->sw_pix_fmt == AV_PIX_FMT_YUV420P10 ?
++                                AV_PIX_FMT_P010 : AV_PIX_FMT_NV12;
++    }
+     frames_ctx->width = FFALIGN(avctx->coded_width, surface_alignment);
+     frames_ctx->height = FFALIGN(avctx->coded_height, surface_alignment);
+     frames_ctx->initial_pool_size = num_surfaces;

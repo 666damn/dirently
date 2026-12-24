@@ -4,7 +4,9 @@ Dirently is closed-source software. Its apps also contain open-source software
 written by others. This file lists that software, its license and where its
 source code is. Thank you to everyone who works on these projects.
 
-The same file ships with the Windows, macOS and Android apps:
+It describes the current versions: Dirently 0.2.66 for Windows and Android, and
+0.2.63 for Mac, iPhone and iPad. Each of the Windows, macOS and Android apps also
+has its own copy of these notices, from the time when that version was made:
 
 - Windows (`Dirently-Setup-<version>.exe`, 64-bit): in the `resources\licenses`
   folder of the Dirently program folder, with the individual license files
@@ -12,8 +14,8 @@ The same file ships with the Windows, macOS and Android apps:
   `Dirently.app/Contents/Resources/licenses`
 - Android (`.apk`): inside the app, as `assets/THIRD-PARTY-NOTICES.txt`
 
-This file also covers the iPhone and iPad app (App Store and TestFlight). Its
-components are listed under "iPhone and iPad only" below.
+The components of the iPhone and iPad app (App Store and TestFlight) are listed
+under "iPhone and iPad only" below.
 
 Each component stays under its own license. The license texts are in the
 appendix at the end of this file. When a component offers a choice of
@@ -34,25 +36,14 @@ licenses, the table says which one Dirently uses.
   Windows' own Media Foundation H.264 encoder, which Dirently for Windows uses
   when a computer has no graphics encoder.
 
-## Desktop apps (Windows and macOS)
-
-| Component | Version | License | Copyright | Upstream |
-|---|---|---|---|---|
-| Electron | 43.4.1 | MIT | Copyright (c) Electron contributors; Copyright (c) 2013-2020 GitHub Inc. | https://github.com/electron/electron |
-| ws | 8.21.3 | MIT | Copyright (c) 2011 Einar Otto Stangvik; Copyright (c) 2013 Arnout Kazemier and contributors; Copyright (c) 2016 Luigi Pinca and contributors | https://github.com/websockets/ws |
-| node-forge | 1.4.0 | BSD-3-Clause (offered as BSD-3-Clause OR GPL-2.0; Dirently uses it under BSD-3-Clause) | Copyright (c) 2010, Digital Bazaar, Inc. | https://github.com/digitalbazaar/forge |
-
-Electron contains Chromium 150.0.7871.224, Node.js, V8 and many other
-open-source libraries, among them Chromium's own build of FFmpeg. Their
-notices are in `LICENSES.chromium.html`, which is installed with Dirently.
-On Windows it is in the Dirently program folder, next to `Dirently.exe`.
-For Chromium's FFmpeg, see "LGPL components and source code" below.
-
 ## Windows only
 
 | Component | Version | License | Copyright | Upstream |
 |---|---|---|---|---|
-| FFmpeg: libavcodec, libavutil, libswresample, libswscale | 8.1.3 (built by Dirently from the release, with one change, see below) | LGPL-2.1-or-later | Copyright (c) 2000-2026 the FFmpeg developers | https://ffmpeg.org |
+| Node.js (`resources\runtime\dirently-node.exe`) | 24.13.1 (the official program, unchanged) | MIT, and the licenses of the libraries inside it | Copyright Node.js contributors; Copyright Joyent, Inc. and other Node contributors | https://github.com/nodejs/node |
+| ws | 8.23.1 | MIT | Copyright (c) 2011 Einar Otto Stangvik; Copyright (c) 2013 Arnout Kazemier and contributors; Copyright (c) 2016 Luigi Pinca and contributors | https://github.com/websockets/ws |
+| bytenode (only its loader) | 1.7.0 | MIT | Copyright (c) 2018 Osama Abbas | https://github.com/bytenode/bytenode |
+| FFmpeg: libavcodec, libavutil, libswresample, libswscale | 8.1.3 (built by Dirently from the release, with three changes, see below) | LGPL-2.1-or-later | Copyright (c) 2000-2026 the FFmpeg developers | https://ffmpeg.org |
 | Opus (built into `avcodec-62.dll`) | 1.6.1 | BSD-3-Clause | Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon | https://opus-codec.org |
 | Intel Video Processing Library dispatcher (libvpl, built into `avcodec-62.dll` and `avutil-60.dll`) | 2.17.0 | MIT | Copyright (c) 2020 Intel Corporation | https://github.com/intel/libvpl |
 | AMD Advanced Media Framework headers (compiled into `avcodec-62.dll`) | 1.5.2 | MIT | Copyright (c) 2017 Advanced Micro Devices, Inc. | https://github.com/GPUOpen-LibrariesAndSDKs/AMF |
@@ -62,17 +53,32 @@ For Chromium's FFmpeg, see "LGPL components and source code" below.
 | OpenSSL (quictls fork, built into MsQuic) | 3.1.7+quic | Apache-2.0 | Copyright (c) The OpenSSL Project Authors | https://github.com/quictls/openssl |
 | libmatoya | source commit 952f2a22bdb4 | MIT | Copyright (c) Snowcone Ltd. | https://github.com/matoya/libmatoya |
 | Dear ImGui | 1.93.0 WIP (source commit 1d7b37dc9b82) | MIT | Copyright (c) 2014-2026 Omar Cornut | https://github.com/ocornut/imgui |
+| ProggyClean and ProggyForever fonts (inside Dear ImGui) | as included in Dear ImGui | MIT | ProggyClean: Copyright (c) 2004, 2005 Tristan Grimmer; ProggyForever: Copyright (c) 2026 Disco Hello, Copyright (c) 2019, 2023 Tristan Grimmer | https://github.com/bluescan/proggyfonts and https://github.com/ocornut/proggyforever |
+| stb_rect_pack, stb_textedit, stb_truetype (inside Dear ImGui) | 1.01, 1.14, 1.26 | MIT (offered as MIT or public domain; Dirently uses them under MIT) | Copyright (c) 2017 Sean Barrett | https://github.com/nothings/stb |
+| AMD FidelityFX Super Resolution 1 (FSR 1, only its upscaling pass, EASU) | source commit a21ffb8f6c13 | MIT | Copyright (c) 2021 Advanced Micro Devices, Inc.; Copyright (c) 2014 Michal Drobot | https://github.com/GPUOpen-Effects/FidelityFX-FSR |
 | Font Awesome Free, Solid font (`fa-solid.otf`) | 7.3.1 | OFL-1.1 | Copyright (c) 2026 Fonticons, Inc., with Reserved Font Name "Font Awesome" | https://fontawesome.com |
 | ViGEmClient | 1.0.0.1 (vendored source) | MIT | Copyright (c) 2018 Benjamin Höglinger-Stelzer | https://github.com/nefarius/ViGEmClient |
 | ViGEmBus driver | 1.22.0 | BSD-3-Clause | Copyright (c) 2016-2020, Nefarius Software Solutions e.U. | https://github.com/nefarius/ViGEmBus |
 | Virtual Display Driver (MttVDD) | 24.12.24 | MIT | Copyright (c) 2024 Virtual Display | https://github.com/VirtualDrivers/Virtual-Display-Driver |
 | MinGW-w64 runtime (linked into Dirently's Windows programs and the FFmpeg DLLs) | as shipped with w64devkit 2.9.1 | several permissive licenses, see the appendix | Copyright (c) 2009-2013 by the mingw-w64 project, and others | https://www.mingw-w64.org |
 | GCC runtime libraries (libgcc, libstdc++) | GCC 16.2.0 (w64devkit 2.9.1) | GPL-3.0-or-later WITH GCC-exception-3.1 | Free Software Foundation, Inc. | https://gcc.gnu.org |
+| Elevate (`resources\elevate.exe`) | 1.0.0.2894 | MIT | Copyright (C) 2007 Johannes Passing | https://github.com/jpassing/elevate |
 | NSIS (the installer and uninstaller) | 3.0.4.1 | Zlib | Copyright (C) 1999-2018 Contributors | https://nsis.sourceforge.io |
+| StdUtils plug-in for NSIS (in the installer and uninstaller) | 1.14 | LGPL-2.1-or-later | Copyright (C) 2004-2018 LoRd_MuldeR | https://github.com/lordmulder/stdutils |
+| nsisunz plug-in for NSIS (in the installer) | as shipped with electron-builder 26.15.3 | Zlib | Saivert, Gringoloco; ZIP code Copyright (C) 1998 Gilles Vollant, zlib Copyright (C) Jean-loup Gailly and Mark Adler, portions Copyright (C) 1999-2001 Miguel Garrido | https://nsis.sourceforge.io/Nsisunz_plug-in |
+| SpiderBanner plug-in for NSIS (in the installer) | as shipped with electron-builder 26.15.3 | Zlib | JasonFriday13 | https://nsis.sourceforge.io/SpiderBanner_plug-in |
+| WinShell plug-in for NSIS (in the installer and uninstaller) | as shipped with electron-builder 26.15.3 | freeware | Anders | https://nsis.sourceforge.io/WinShell_plug-in |
+| electron-builder's installer scripts | 26.15.3 | MIT | Copyright (c) 2015 Loopline Systems | https://github.com/electron-userland/electron-builder |
 
+- Since version 0.2.64, Dirently for Windows does not contain Electron or
+  Chromium. It runs on Node.js, which contains V8, OpenSSL, ICU, libuv and other
+  open-source libraries. Their notices are in `Node-LICENSE.txt` in the `resources\licenses`
+  folder, and at https://github.com/nodejs/node/blob/v24.13.1/LICENSE
 - Dirently builds the FFmpeg DLLs itself from the FFmpeg 8.1.3 release, with
-  only the parts it uses and one small change. See "LGPL components and source
+  only the parts it uses and three small changes. See "LGPL components and source
   code".
+- The third-party notices of MsQuic are in `MsQuic-THIRD-PARTY-NOTICES.txt` in the
+  same folder.
 - The ViGEmBus driver is installed only when it is missing. It stays after you
   uninstall Dirently, because other apps may use it.
 - The Virtual Display Driver files are the upstream signed files, unchanged.
@@ -83,17 +89,27 @@ For Chromium's FFmpeg, see "LGPL components and source code" below.
 
 | Component | Version | License | Copyright | Upstream |
 |---|---|---|---|---|
+| Electron | 43.4.1 | MIT | Copyright (c) Electron contributors; Copyright (c) 2013-2020 GitHub Inc. | https://github.com/electron/electron |
+| ws | 8.21.3 | MIT | Copyright (c) 2011 Einar Otto Stangvik; Copyright (c) 2013 Arnout Kazemier and contributors; Copyright (c) 2016 Luigi Pinca and contributors | https://github.com/websockets/ws |
+| node-forge | 1.4.0 | BSD-3-Clause (offered as BSD-3-Clause OR GPL-2.0; Dirently uses it under BSD-3-Clause) | Copyright (c) 2010, Digital Bazaar, Inc. | https://github.com/digitalbazaar/forge |
 | Opus | source commit 03647f524a40 | BSD-3-Clause | Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon | https://opus-codec.org |
 
-The Mac app also uses the desktop components listed above, and Apple's own
-system frameworks, which are part of macOS.
+Electron contains Chromium 150.0.7871.224, Node.js, V8 and many other
+open-source libraries, among them Chromium's own build of FFmpeg. Their
+notices are in `LICENSES.chromium.html`, which is in the archive
+`electron-v43.4.1-darwin-arm64.zip` at
+https://github.com/electron/electron/releases/tag/v43.4.1
+For Chromium's FFmpeg, see "LGPL components and source code" below.
+
+The Mac app also uses the common-password data (SecLists) listed at the end of
+this file, and Apple's own system frameworks, which are part of macOS.
 
 ## Android only
 
 | Component | Version | License | Copyright | Upstream |
 |---|---|---|---|---|
 | Opus | source commit 03647f524a40 | BSD-3-Clause | Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon | https://opus-codec.org |
-| LLVM libc++ (from the Android NDK, statically linked) | NDK 27.2.12479018 | Apache-2.0 WITH LLVM-exception | LLVM Project contributors | https://libcxx.llvm.org |
+| LLVM libc++ (from the Android NDK, statically linked) | NDK 28.2.13676358 | Apache-2.0 WITH LLVM-exception | LLVM Project contributors | https://libcxx.llvm.org |
 | Kotlin standard library | 2.1.21 | Apache-2.0 | JetBrains s.r.o. and Kotlin Programming Language contributors | https://github.com/JetBrains/kotlin |
 | kotlinx.coroutines | 1.10.2 | Apache-2.0 | JetBrains s.r.o. and contributors | https://github.com/Kotlin/kotlinx.coroutines |
 | kotlinx.serialization (core) | 1.7.3 | Apache-2.0 | JetBrains s.r.o. and contributors | https://github.com/Kotlin/kotlinx.serialization |
@@ -106,7 +122,8 @@ system frameworks, which are part of macOS.
 | JSpecify annotations | 1.0.0 | Apache-2.0 | The JSpecify Authors | https://jspecify.dev |
 | Guava ListenableFuture | 1.0 | Apache-2.0 | The Guava Authors | https://github.com/google/guava |
 
-AndroidX and Jetpack Compose libraries in the app:
+The release build of the app leaves out the parts of these libraries that it does
+not use. AndroidX and Jetpack Compose libraries in the app:
 
 - Activity (activity, activity-ktx, activity-compose) 1.10.1
 - Compose UI (ui, ui-geometry, ui-graphics, ui-text, ui-unit, ui-util, ui-tooling-preview) 1.8.3
@@ -151,18 +168,32 @@ iOS and iPadOS.
   linked DLLs: `avcodec-62.dll`, `avutil-60.dll`, `swresample-6.dll` and
   `swscale-9.dll`.
 - We build them ourselves from the FFmpeg 8.1.3 release, with only what
-  Dirently uses: H.264 and HEVC video encoding through AMD AMF, NVIDIA NVENC,
-  Intel Quick Sync Video and Microsoft Media Foundation, H.264 and HEVC
-  decoding with Direct3D 11 acceleration, Opus audio, and FFmpeg's scaling
-  and resampling libraries. The build contains no GPL or "nonfree" parts. The
+  Dirently uses: H.264, HEVC and AV1 video encoding through AMD AMF, NVIDIA
+  NVENC and Intel Quick Sync Video, H.264 and HEVC encoding through Microsoft
+  Media Foundation, H.264, HEVC and AV1 decoding with Direct3D 11 acceleration,
+  Opus audio, the `h264_metadata` bitstream filter, and FFmpeg's scaling and
+  resampling libraries. The build contains no GPL or "nonfree" parts. The
   libraries report the license "LGPL version 2.1 or later".
-- We changed one line of FFmpeg (`libavcodec/mfenc.c`, 2026-09-29): its Media
-  Foundation encoder now sets Windows' low-latency option as the Boolean
-  Windows expects, so Windows' own H.264 encoder sends each picture at once
-  instead of holding 16 of them. The change is the patch file
-  `0001-mfenc-AVLowLatencyMode-VT_BOOL.patch`, part of the source code we
-  provide (SHA-256
-  `99139548adbb024c7d5e2de100c041a725671c771c53fa2990ff535afb2f4c06`).
+- We made three changes to FFmpeg. Each one is a patch file in
+  [`source/ffmpeg`](source/ffmpeg/README.md):
+  - `0001-mfenc-AVLowLatencyMode-VT_BOOL.patch` (2026-09-29, changes
+    `libavcodec/mfenc.c`): the Media Foundation encoder sets Windows' low-latency
+    option as the Boolean Windows expects, so Windows' own H.264 encoder sends
+    each picture at once instead of holding 16 of them.
+    SHA-256 `99139548adbb024c7d5e2de100c041a725671c771c53fa2990ff535afb2f4c06`
+  - `0002-hevc444-d3d11-ayuv.patch` (2026-10-25, changes
+    `libavcodec/hevc/hevcdec.c` and `libavcodec/dxva2.c`): the graphics card can
+    decode HEVC video with full colour (4:4:4, 8-bit) through Direct3D 11.
+    SHA-256 `e3a5be8a66b3ce8f4f4fab0bef995c43425cf93011c69a9bafa755078214fafe`
+  - `0005-hevc-rext-picture-parameters.patch` (2026-12-23, changes
+    `libavcodec/dxva2_hevc.c`): the graphics driver gets the complete picture
+    parameters for that video.
+    SHA-256 `61ae10afd8f1bfd6c85e687cdd2b690e6370762636f00b6cf6bb4cc392a9d684`
+- The DLLs in Dirently 0.2.66 (SHA-256):
+  - `avcodec-62.dll`: `cb7fccf30b0149d523421646df471a3eec32b8a3853f42176993be8404b544bc`
+  - `avutil-60.dll`: `1ac7a857abcd5e38800c8779ec138a63f94644401b381c32f62590322544b6f9`
+  - `swresample-6.dll`: `49693b86152563dac4244a00ca47381789f93497542d74c29ef793b5aaa7a6f2`
+  - `swscale-9.dll`: `7081e39785b3fa8891e0c2a6281a9705e729783787ff0260d4e37f045ac78710`
 - Built into the DLLs: Opus 1.6.1 (BSD-3-Clause, in `avcodec-62.dll`), the
   Intel VPL dispatcher 2.17.0 (MIT, in `avcodec-62.dll` and `avutil-60.dll`),
   and code from the header files of AMD AMF 1.5.2 and nv-codec-headers
@@ -181,10 +212,14 @@ iOS and iPadOS.
   - nv-codec-headers 13.0.19.1: https://github.com/FFmpeg/nv-codec-headers/releases/download/n13.0.19.1/nv-codec-headers-13.0.19.1.tar.gz
     (SHA-256 `eab9d02d461035a4baded23d4f2e2834e5b17934820b79cea45baaf0c85383eb`)
 - FFmpeg was configured with:
-  `./configure --prefix=/ffmpeg --target-os=mingw32 --arch=x86_64 --enable-shared --disable-static --disable-programs --disable-doc --disable-debug --disable-network --disable-avdevice --disable-avformat --disable-avfilter --disable-everything --disable-autodetect --enable-w32threads --enable-d3d11va --enable-dxva2 --enable-amf --enable-ffnvcodec --enable-nvenc --enable-libvpl --enable-mediafoundation --enable-libopus --enable-encoder=h264_amf,hevc_amf,h264_nvenc,hevc_nvenc,h264_qsv,hevc_qsv,h264_mf,hevc_mf,libopus --enable-decoder=h264,hevc,opus --enable-hwaccel=h264_d3d11va,h264_d3d11va2,hevc_d3d11va,hevc_d3d11va2 --pkg-config=pkg-config --ln_s='cp -f' --pkg-config-flags=--static`
+  `./configure --prefix=/ffmpeg --target-os=mingw32 --arch=x86_64 --enable-shared --disable-static --disable-programs --disable-doc --disable-debug --disable-network --disable-avdevice --disable-avformat --disable-avfilter --disable-everything --disable-autodetect --enable-w32threads --enable-d3d11va --enable-dxva2 --enable-amf --enable-ffnvcodec --enable-nvenc --enable-libvpl --enable-mediafoundation --enable-libopus --enable-bsf=h264_metadata --enable-encoder=h264_amf,hevc_amf,h264_nvenc,hevc_nvenc,h264_qsv,hevc_qsv,h264_mf,hevc_mf,libopus,av1_amf,av1_nvenc,av1_qsv --enable-decoder=h264,hevc,opus,av1 --enable-hwaccel=h264_d3d11va,h264_d3d11va2,hevc_d3d11va,hevc_d3d11va2,av1_d3d11va,av1_d3d11va2 --pkg-config=pkg-config --ln_s='cp -f' --pkg-config-flags=--static`
+- The folder [`source/ffmpeg`](source/ffmpeg/README.md) of
+  https://github.com/666damn/dirently has our changes, the record of the build,
+  the scripts that build the DLLs, the license, and the records of the DLLs in
+  older versions of Dirently.
 - **Written offer.** For at least three years after we last distribute this
   version of Dirently, we will give anyone who asks a copy of the complete
-  corresponding source code of these libraries, together with our change to
+  corresponding source code of these libraries, together with our changes to
   FFmpeg and the scripts we build them with, for no more than our cost of
   providing it. Email support [at] dirently.com.
 - You may replace these DLLs with your own build of the same FFmpeg version.
@@ -192,35 +227,55 @@ iOS and iPadOS.
   libraries, including changing them and reverse engineering Dirently to debug
   such changes.
 
-### FFmpeg as included in Electron (Windows and macOS)
+### FFmpeg as included in Electron (macOS)
 
-- Electron ships its own FFmpeg build from Chromium: `ffmpeg.dll` on Windows,
-  and a library inside the Electron framework on macOS. It is licensed under
-  the GNU LGPL, version 2.1 or later. We did not modify it.
+- Electron ships its own FFmpeg build from Chromium: a library inside the
+  Electron framework in the Mac app. It is licensed under the GNU LGPL, version
+  2.1 or later. We did not modify it. Dirently for Windows contained Electron and
+  its FFmpeg (`ffmpeg.dll`) up to version 0.2.63.
 - Its license text is in `LICENSES.chromium.html` (see above), and the LGPL-2.1
   text is in the appendix.
 - Source code: https://chromium.googlesource.com/chromium/third_party/ffmpeg ,
   at the revision used by Chromium 150.0.7871.224 (Electron 43.4.1).
 - The written offer above applies to this library too.
 
+### StdUtils (the Windows installer and uninstaller)
+
+- The Windows installer and uninstaller contain the StdUtils plug-in for NSIS,
+  version 1.14, as a separate DLL that is unpacked only while they run. It is
+  licensed under the GNU LGPL, version 2.1 or later. We did not modify it.
+- Source code: https://github.com/lordmulder/stdutils/tree/1.14
+- The LGPL-2.1 text is in the appendix. The written offer above applies to this
+  library too.
+
 ## Appendix: license texts
 
 ### MIT License
 
-Used by Electron, ws, libmatoya, Dear ImGui, ViGEmClient, the Virtual Display
-Driver, Microsoft MsQuic, and, inside the Windows FFmpeg DLLs, the Intel VPL
-dispatcher and the AMD and NVIDIA header files. Their copyright notices:
+Used by Node.js, Electron, ws, bytenode, libmatoya, Dear ImGui with its fonts and
+the stb libraries, AMD FSR 1, ViGEmClient, the Virtual Display Driver, Microsoft
+MsQuic, Elevate, electron-builder's installer scripts, and, inside the Windows
+FFmpeg DLLs, the Intel VPL dispatcher and the AMD and NVIDIA header files. Their
+copyright notices:
 
+- **Node.js:** Copyright Node.js contributors. All rights reserved. Copyright Joyent, Inc. and other Node contributors. All rights reserved.
 - **Electron:** Copyright (c) Electron contributors; Copyright (c) 2013-2020 GitHub Inc.
 - **ws:** Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>; Copyright (c) 2013 Arnout Kazemier and contributors; Copyright (c) 2016 Luigi Pinca and contributors
+- **bytenode:** Copyright (c) 2018 Osama Abbas
 - **libmatoya:** Copyright (c) Snowcone Ltd. <cdd@snowcone.ltd>
 - **Dear ImGui:** Copyright (c) 2014-2026 Omar Cornut
+- **ProggyClean:** Copyright (c) 2004, 2005 Tristan Grimmer
+- **ProggyForever:** Copyright (c) 2026 Disco Hello, Copyright (c) 2019, 2023 Tristan Grimmer
+- **stb_rect_pack, stb_textedit, stb_truetype:** Copyright (c) 2017 Sean Barrett
+- **AMD FidelityFX Super Resolution 1:** Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved. Copyright (c) 2014 Michal Drobot (for concepts used in "FLOAT APPROXIMATIONS").
 - **ViGEmClient:** Copyright (c) 2018 Benjamin Höglinger-Stelzer
 - **Virtual Display Driver:** Copyright (c) 2024 Virtual Display
 - **Microsoft MsQuic:** Copyright (c) Microsoft Corporation.
 - **Intel Video Processing Library (libvpl):** Copyright (c) 2020 Intel Corporation
 - **AMD Advanced Media Framework headers:** Copyright (c) 2017 Advanced Micro Devices, Inc. All rights reserved.
 - **NVIDIA Video Codec SDK headers (nv-codec-headers):** Copyright (c) 2010-2024 NVIDIA Corporation
+- **Elevate:** Copyright (C) 2007 Johannes Passing
+- **electron-builder:** Copyright (c) 2015 Loopline Systems
 
 The license text, the same for each of them:
 
@@ -281,8 +336,8 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 
 ### BSD 3-Clause License: node-forge
 
-node-forge is offered under the BSD License or the GPL, version 2. Dirently uses
-it under the BSD License below.
+Used by the Mac app (0.2.63). node-forge is offered under the BSD License or the
+GPL, version 2. Dirently uses it under the BSD License below.
 
 ```text
 New BSD License (3-clause)
@@ -401,7 +456,9 @@ https://datatracker.ietf.org/ipr/1526/
 ### zlib License
 
 Used by SDL2 (text below) and by NSIS, which is under the same license with
-the notice "Copyright (C) 1999-2018 Contributors".
+the notice "Copyright (C) 1999-2018 Contributors". The NSIS plug-ins nsisunz and
+SpiderBanner are under this license too; their authors are in the table "Windows
+only".
 
 ```text
 Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
@@ -746,8 +803,8 @@ https://mozilla.org/MPL/2.0/
 
 ### GNU Lesser General Public License 2.1
 
-Used by FFmpeg: the Windows FFmpeg DLLs, and Chromium's FFmpeg inside
-Electron (Windows and macOS).
+Used by FFmpeg (the FFmpeg DLLs on Windows, and Chromium's FFmpeg inside Electron
+on macOS) and by the StdUtils plug-in in the Windows installer and uninstaller.
 
 ```text
                   GNU LESSER GENERAL PUBLIC LICENSE
@@ -1588,6 +1645,8 @@ DEALINGS IN THE SOFTWARE.
 
 
 ## Common-password policy data (SecLists)
+
+Used by the Windows, macOS, Android, iPhone and iPad apps.
 
 Pinned Pwdb top 10,000 entries from SecLists, commit 12274c98fdebe98c7a7284914436a472ed469aed.
 Source: https://github.com/danielmiessler/SecLists
