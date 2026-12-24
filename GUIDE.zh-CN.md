@@ -401,7 +401,7 @@ Windows 和 Android 版的更新只来自 download.dirently.com，最新版本�
 **Dirently** → **卸载**。这会删除应用、后台服务、防火墙规则和虚拟显示器驱动。会保留
 ViGEmBus 驱动（其他应用可能在用；不需要的话在同一列表里卸载）、你装过的 VB-CABLE，
 以及保存在 `C:\ProgramData\Dirently` 的设备身份和设置（重装后仍在原来的小组；想彻底
-清除就删除这个文件夹）。
+清除，就删除这个文件夹和 `C:\ProgramData\DirentlyUpgradeBackups`，后者是更新时留下的备份）。
 
 **macOS：** 在菜单栏图标里选 **退出**，再把 **Dirently** 从"应用程序"拖到废纸篓。
 也可以在 系统设置 → 隐私与安全性 的各个列表里把它删掉。设备身份和设置保存在

@@ -497,7 +497,8 @@ the latest version is always on [dirently.com](https://dirently.com/#download).
 and virtual display driver. It keeps the ViGEmBus driver (other apps may use
 it; remove it from the same list if not), VB-CABLE if you installed it, and
 this PC's identity and settings in `C:\ProgramData\Dirently` (so a reinstall
-is back in its group; delete the folder for a clean removal).
+is back in its group). For a clean removal, delete that folder and
+`C:\ProgramData\DirentlyUpgradeBackups`, which holds copies made by updates.
 
 **macOS:** choose **Exit** from the menu bar icon, then drag **Dirently** from
 Applications to the Trash. You can also remove it from the lists in System
