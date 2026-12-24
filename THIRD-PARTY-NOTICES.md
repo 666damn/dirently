@@ -6,7 +6,8 @@ source code is. Thank you to everyone who works on these projects.
 
 It describes the current versions: Dirently 0.2.66 for Windows and Android, and
 0.2.63 for Mac, iPhone and iPad. Each of the Windows, macOS and Android apps also
-has its own copy of these notices, from the time when that version was made:
+has its own copy of these notices, from the time when that version was made. If
+such a copy differs from this file for the same version, this file is right:
 
 - Windows (`Dirently-Setup-<version>.exe`, 64-bit): in the `resources\licenses`
   folder of the Dirently program folder, with the individual license files
@@ -49,6 +50,8 @@ licenses, the table says which one Dirently uses.
 | AMD Advanced Media Framework headers (compiled into `avcodec-62.dll`) | 1.5.2 | MIT | Copyright (c) 2017 Advanced Micro Devices, Inc. | https://github.com/GPUOpen-LibrariesAndSDKs/AMF |
 | NVIDIA Video Codec SDK headers (nv-codec-headers, compiled into `avcodec-62.dll`) | 13.0.19.1 | MIT | Copyright (c) 2010-2024 NVIDIA Corporation | https://github.com/FFmpeg/nv-codec-headers |
 | SDL2 | 2.32.8 | Zlib | Copyright (C) 1997-2025 Sam Lantinga | https://www.libsdl.org |
+| HIDAPI (inside SDL2) | as included in SDL2 2.32.8 | the original HIDAPI license (offered as GPL-3.0, BSD or this license) | Copyright 2009, Alan Ott, Signal 11 Software | https://github.com/libusb/hidapi |
+| yuv2rgb (inside SDL2) | as included in SDL2 2.32.8 | BSD-3-Clause | Copyright (c) 2016, Adrien Descamps | https://github.com/descampsa/yuv2rgb |
 | Microsoft MsQuic | 2.6.1 | MIT | Copyright (c) Microsoft Corporation | https://github.com/microsoft/msquic |
 | OpenSSL (quictls fork, built into MsQuic) | 3.1.7+quic | Apache-2.0 | Copyright (c) The OpenSSL Project Authors | https://github.com/quictls/openssl |
 | libmatoya | source commit 952f2a22bdb4 | MIT | Copyright (c) Snowcone Ltd. | https://github.com/matoya/libmatoya |
@@ -67,6 +70,7 @@ licenses, the table says which one Dirently uses.
 | StdUtils plug-in for NSIS (in the installer and uninstaller) | 1.14 | LGPL-2.1-or-later | Copyright (C) 2004-2018 LoRd_MuldeR | https://github.com/lordmulder/stdutils |
 | nsisunz plug-in for NSIS (in the installer) | as shipped with electron-builder 26.15.3 | Zlib | Saivert, Gringoloco; ZIP code Copyright (C) 1998 Gilles Vollant, zlib Copyright (C) Jean-loup Gailly and Mark Adler, portions Copyright (C) 1999-2001 Miguel Garrido | https://nsis.sourceforge.io/Nsisunz_plug-in |
 | SpiderBanner plug-in for NSIS (in the installer) | as shipped with electron-builder 26.15.3 | Zlib | JasonFriday13 | https://nsis.sourceforge.io/SpiderBanner_plug-in |
+| UAC plug-in for NSIS (in the uninstaller) | 0.2.4c | Zlib | Copyright (C) Anders Kjersem | https://nsis.sourceforge.io/UAC_plug-in |
 | WinShell plug-in for NSIS (in the installer and uninstaller) | as shipped with electron-builder 26.15.3 | freeware | Anders | https://nsis.sourceforge.io/WinShell_plug-in |
 | electron-builder's installer scripts | 26.15.3 | MIT | Copyright (c) 2015 Loopline Systems | https://github.com/electron-userland/electron-builder |
 
@@ -198,6 +202,9 @@ iOS and iPadOS.
   Intel VPL dispatcher 2.17.0 (MIT, in `avcodec-62.dll` and `avutil-60.dll`),
   and code from the header files of AMD AMF 1.5.2 and nv-codec-headers
   13.0.19.1 (both MIT). Their license texts are in the appendix.
+- `avcodec-62.dll` also contains a file of FFmpeg that comes from libjpeg
+  (`libavcodec/jrevdct.c`): this software is based in part on the work of the
+  Independent JPEG Group. We did not change that file.
 - License: GNU Lesser General Public License, version 2.1 or later. The
   LGPL-2.1 text is in the appendix.
 - Source code: the libraries are built from exactly these archives:
@@ -456,9 +463,9 @@ https://datatracker.ietf.org/ipr/1526/
 ### zlib License
 
 Used by SDL2 (text below) and by NSIS, which is under the same license with
-the notice "Copyright (C) 1999-2018 Contributors". The NSIS plug-ins nsisunz and
-SpiderBanner are under this license too; their authors are in the table "Windows
-only".
+the notice "Copyright (C) 1999-2018 Contributors". The NSIS plug-ins nsisunz,
+SpiderBanner and UAC are under this license too; their authors are in the table
+"Windows only".
 
 ```text
 Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
@@ -478,6 +485,56 @@ freely, subject to the following restrictions:
 2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 3. This notice may not be removed or altered from any source distribution.
+```
+
+### Original HIDAPI license
+
+Used by HIDAPI, inside SDL2 on Windows.
+
+```text
+ HIDAPI - Multi-Platform library for
+ communication with HID devices.
+
+ Copyright 2009, Alan Ott, Signal 11 Software.
+ All Rights Reserved.
+
+ This software may be used by anyone for any reason so
+ long as the copyright notice in the source files
+ remains intact.
+```
+
+### BSD 3-Clause License: yuv2rgb
+
+Used by yuv2rgb, inside SDL2 on Windows.
+
+```text
+Copyright (c) 2016, Adrien Descamps
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of yuv2rgb nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 ### SIL Open Font License 1.1: Font Awesome Free

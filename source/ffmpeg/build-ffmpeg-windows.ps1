@@ -1,6 +1,6 @@
 # Builds the four FFmpeg DLLs of Dirently for Windows from the pinned sources.
 #
-#   powershell -NoProfile -ExecutionPolicy Bypass -File build-ffmpeg-windows.ps1 [-Output <folder>] [-WorkDir <folder>] [-Jobs <number>] [-KeepWorkDir]
+#   powershell -NoProfile -ExecutionPolicy Bypass -File build-ffmpeg-windows.ps1 [-Output <folder>] [-WorkDir <folder>] [-Downloads <folder>] [-Jobs <number>] [-KeepWorkDir]
 #
 # Needs Windows 10 or 11 (64-bit) and an internet connection. Nothing has to be
 # installed: the sources and the compiler (w64devkit) listed in
@@ -68,10 +68,14 @@ foreach ($source in @($pinned.sources) + @($tools)) {
 
 $src = Join-Path $WorkDir 'src'
 New-Item -ItemType Directory -Force -Path $src | Out-Null
-# w64devkit is a self-extracting 7-Zip archive; Windows' own tar reads it.
-& (Join-Path $env:SystemRoot 'System32\tar.exe') -xf (Join-Path $Downloads $tools.archive) -C $WorkDir
-if ($LASTEXITCODE -ne 0) { throw "Unpacking $($tools.archive) failed." }
+# w64devkit is a self-extracting 7-Zip archive: it unpacks itself (-y: no
+# questions) and shows its progress in a small window. The tar of some versions
+# of Windows 10 cannot read it.
+$unpack = Start-Process -FilePath (Join-Path $Downloads $tools.archive) -ArgumentList '-y', "-o$WorkDir" -Wait -PassThru
 $toolBin = Join-Path $WorkDir "$($tools.root)\bin"
+if ($unpack.ExitCode -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $toolBin 'sh.exe') -PathType Leaf)) {
+  throw "Unpacking $($tools.archive) failed."
+}
 foreach ($source in $pinned.sources) {
   $archive = Join-Path $Downloads $source.archive
   if ($source.archive -like '*.zip') { & (Join-Path $toolBin 'unzip.exe') -q $archive -d $src }

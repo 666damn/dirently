@@ -79,7 +79,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-ffmpeg-windows.ps1
 ```
 
 The script downloads the sources and the compiler, checks their SHA-256, applies
-the patches, builds, and puts the finished files in the folder `out`. The options
+the patches, builds, and puts the finished files in the folder `out`. The compiler
+unpacks itself: a small window shows the progress for a few seconds. The options
 are explained at the top of the script. At the end it says for each DLL whether
 it is the same file as in Dirently 0.2.66. A difference does not mean that your
 DLL is wrong.

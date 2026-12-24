@@ -16,7 +16,7 @@
   </p>
 </div>
 
-> **Beta.** Dirently is in public beta and free while the beta lasts. This repository only hosts the installers; there is no source code here.
+> **Beta.** Dirently is in public beta and free while the beta lasts. This repository hosts the installers; Dirently's own source code is not here.
 
 ## Download
 
